@@ -1,0 +1,34 @@
+{
+  "elements": [
+    {
+      "sources": ["C03"],
+      "label": "Tiêu đề: FAMILY",
+      "role": "title",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C04"],
+      "label": "Nghĩa tiếng Việt: Gia đình",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C08", "C06", "C07"],
+      "label": "Hình minh họa gia đình 4 người",
+      "role": "illustration",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C01"],
+      "label": "Tia nhấn cam bên trái",
+      "role": "accent",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C02", "C05"],
+      "label": "Tia nhấn cam bên phải",
+      "role": "accent",
+      "cue_index": 4
+    }
+  ]
+}

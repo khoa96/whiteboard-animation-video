@@ -1,60 +1,60 @@
 {
-  "totalDurationMs": 24870,
+  "totalDurationMs": 27050,
   "cues": [
     {
       "index": 1,
-      "startMs": 200,
-      "endMs": 1650,
-      "durationMs": 1450,
+      "startMs": 150,
+      "endMs": 1480,
+      "durationMs": 1330,
       "text": "Tiếp theo là ông bà."
     },
     {
       "index": 2,
-      "startMs": 2150,
-      "endMs": 3900,
-      "durationMs": 1750,
+      "startMs": 2250,
+      "endMs": 4550,
+      "durationMs": 2300,
       "text": "GRANDFATHER nghĩa là ông."
     },
     {
       "index": 3,
-      "startMs": 4350,
-      "endMs": 5400,
-      "durationMs": 1050,
+      "startMs": 5300,
+      "endMs": 6260,
+      "durationMs": 960,
       "text": "GRANDFATHER."
     },
     {
       "index": 4,
-      "startMs": 5900,
-      "endMs": 7750,
-      "durationMs": 1850,
+      "startMs": 7050,
+      "endMs": 9280,
+      "durationMs": 2230,
       "text": "GRANDMOTHER nghĩa là bà."
     },
     {
       "index": 5,
-      "startMs": 8200,
-      "endMs": 9350,
-      "durationMs": 1150,
+      "startMs": 9850,
+      "endMs": 10850,
+      "durationMs": 1000,
       "text": "GRANDMOTHER."
     },
     {
       "index": 6,
-      "startMs": 9800,
-      "endMs": 12750,
-      "durationMs": 2950,
+      "startMs": 11650,
+      "endMs": 14100,
+      "durationMs": 2450,
       "text": "Hãy chú ý hai từ đều bắt đầu bằng GRAND."
     },
     {
       "index": 7,
-      "startMs": 13150,
-      "endMs": 17900,
-      "durationMs": 4750,
+      "startMs": 14650,
+      "endMs": 20050,
+      "durationMs": 5400,
       "text": "Khi gọi chung ông và bà, chúng ta dùng GRANDPARENTS, nghĩa là ông bà."
     },
     {
       "index": 8,
-      "startMs": 18400,
-      "endMs": 24700,
-      "durationMs": 6300,
+      "startMs": 20750,
+      "endMs": 26700,
+      "durationMs": 5950,
       "text": "GRANDFATHER là ông, GRANDMOTHER là bà, còn GRANDPARENTS là cả ông bà."
     }
   ]

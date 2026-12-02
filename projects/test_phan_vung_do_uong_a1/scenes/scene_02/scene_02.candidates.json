@@ -1,0 +1,586 @@
+{
+  "sceneId": "scene_02",
+  "imagePath": "scene_02.png",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "totalConnectedComponents": 41,
+  "inkCoveragePercent": 100.0,
+  "safeZoneViolations": 0,
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "illustration",
+      "suggestedRole": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1337,
+        "y": 37,
+        "width": 248,
+        "height": 339
+      },
+      "ccIds": [
+        1
+      ],
+      "subRegions": [
+        {
+          "x": 1337,
+          "y": 37,
+          "width": 248,
+          "height": 339
+        }
+      ],
+      "inkAreaPx": 37274,
+      "skeletonLengthPx": 550.8,
+      "centroid": [
+        1461.0,
+        206.5
+      ]
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "illustration",
+      "suggestedRole": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 175,
+        "y": 136,
+        "width": 404,
+        "height": 145
+      },
+      "ccIds": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "subRegions": [
+        {
+          "x": 176,
+          "y": 137,
+          "width": 133,
+          "height": 142
+        },
+        {
+          "x": 314,
+          "y": 141,
+          "width": 79,
+          "height": 139
+        },
+        {
+          "x": 472,
+          "y": 142,
+          "width": 106,
+          "height": 132
+        },
+        {
+          "x": 398,
+          "y": 144,
+          "width": 89,
+          "height": 130
+        }
+      ],
+      "inkAreaPx": 23355,
+      "skeletonLengthPx": 1376.8,
+      "centroid": [
+        377.0,
+        208.5
+      ]
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "title",
+      "suggestedRole": "title",
+      "colorClass": "blue",
+      "region": {
+        "x": 634,
+        "y": 147,
+        "width": 30,
+        "height": 126
+      },
+      "ccIds": [
+        11
+      ],
+      "subRegions": [
+        {
+          "x": 634,
+          "y": 147,
+          "width": 30,
+          "height": 126
+        }
+      ],
+      "inkAreaPx": 2389,
+      "skeletonLengthPx": 156.3,
+      "centroid": [
+        649.0,
+        210.0
+      ]
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "illustration",
+      "suggestedRole": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 669,
+        "y": 145,
+        "width": 83,
+        "height": 127
+      },
+      "ccIds": [
+        8
+      ],
+      "subRegions": [
+        {
+          "x": 669,
+          "y": 145,
+          "width": 83,
+          "height": 127
+        }
+      ],
+      "inkAreaPx": 4531,
+      "skeletonLengthPx": 281.3,
+      "centroid": [
+        710.5,
+        208.5
+      ]
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "illustration",
+      "suggestedRole": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 798,
+        "y": 136,
+        "width": 173,
+        "height": 137
+      },
+      "ccIds": [
+        4,
+        9
+      ],
+      "subRegions": [
+        {
+          "x": 799,
+          "y": 137,
+          "width": 106,
+          "height": 134
+        },
+        {
+          "x": 893,
+          "y": 147,
+          "width": 77,
+          "height": 125
+        }
+      ],
+      "inkAreaPx": 9216,
+      "skeletonLengthPx": 566.4,
+      "centroid": [
+        884.5,
+        204.5
+      ]
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "title",
+      "suggestedRole": "title",
+      "colorClass": "blue",
+      "region": {
+        "x": 984,
+        "y": 148,
+        "width": 186,
+        "height": 130
+      },
+      "ccIds": [
+        12,
+        13
+      ],
+      "subRegions": [
+        {
+          "x": 985,
+          "y": 149,
+          "width": 28,
+          "height": 120
+        },
+        {
+          "x": 1140,
+          "y": 248,
+          "width": 29,
+          "height": 29
+        }
+      ],
+      "inkAreaPx": 2816,
+      "skeletonLengthPx": 144.3,
+      "centroid": [
+        1077.0,
+        213.0
+      ]
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "illustration",
+      "suggestedRole": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1021,
+        "y": 146,
+        "width": 84,
+        "height": 126
+      },
+      "ccIds": [
+        10
+      ],
+      "subRegions": [
+        {
+          "x": 1021,
+          "y": 146,
+          "width": 84,
+          "height": 126
+        }
+      ],
+      "inkAreaPx": 4737,
+      "skeletonLengthPx": 288.3,
+      "centroid": [
+        1063.0,
+        209.0
+      ]
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "illustration",
+      "suggestedRole": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1120,
+        "y": 118,
+        "width": 85,
+        "height": 122
+      },
+      "ccIds": [
+        2
+      ],
+      "subRegions": [
+        {
+          "x": 1120,
+          "y": 118,
+          "width": 85,
+          "height": 122
+        }
+      ],
+      "inkAreaPx": 3834,
+      "skeletonLengthPx": 245.7,
+      "centroid": [
+        1162.5,
+        179.0
+      ]
+    },
+    {
+      "candidateId": "C09",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 434,
+        "y": 419,
+        "width": 273,
+        "height": 133
+      },
+      "ccIds": [
+        15,
+        16,
+        19,
+        22,
+        26
+      ],
+      "subRegions": [
+        {
+          "x": 594,
+          "y": 420,
+          "width": 26,
+          "height": 130
+        },
+        {
+          "x": 632,
+          "y": 424,
+          "width": 74,
+          "height": 125
+        },
+        {
+          "x": 553,
+          "y": 437,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 435,
+          "y": 464,
+          "width": 109,
+          "height": 87
+        },
+        {
+          "x": 555,
+          "y": 471,
+          "width": 24,
+          "height": 76
+        }
+      ],
+      "inkAreaPx": 12931,
+      "skeletonLengthPx": 802.2,
+      "centroid": [
+        570.5,
+        485.5
+      ]
+    },
+    {
+      "candidateId": "C10",
+      "preliminaryType": "illustration",
+      "suggestedRole": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1011,
+        "y": 401,
+        "width": 144,
+        "height": 156
+      },
+      "ccIds": [
+        14
+      ],
+      "subRegions": [
+        {
+          "x": 1011,
+          "y": 401,
+          "width": 144,
+          "height": 156
+        }
+      ],
+      "inkAreaPx": 4827,
+      "skeletonLengthPx": 293.8,
+      "centroid": [
+        1083.0,
+        479.0
+      ]
+    },
+    {
+      "candidateId": "C11",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 1155,
+        "y": 432,
+        "width": 328,
+        "height": 154
+      },
+      "ccIds": [
+        17,
+        18,
+        20,
+        21,
+        23,
+        24,
+        25
+      ],
+      "subRegions": [
+        {
+          "x": 1187,
+          "y": 433,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 1299,
+          "y": 435,
+          "width": 24,
+          "height": 23
+        },
+        {
+          "x": 1402,
+          "y": 460,
+          "width": 80,
+          "height": 86
+        },
+        {
+          "x": 1332,
+          "y": 463,
+          "width": 73,
+          "height": 82
+        },
+        {
+          "x": 1227,
+          "y": 464,
+          "width": 66,
+          "height": 82
+        },
+        {
+          "x": 1300,
+          "y": 466,
+          "width": 24,
+          "height": 78
+        },
+        {
+          "x": 1156,
+          "y": 468,
+          "width": 64,
+          "height": 117
+        }
+      ],
+      "inkAreaPx": 12936,
+      "skeletonLengthPx": 935.0,
+      "centroid": [
+        1319.0,
+        509.0
+      ]
+    },
+    {
+      "candidateId": "C12",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 590,
+        "y": 660,
+        "width": 745,
+        "height": 154
+      },
+      "ccIds": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "subRegions": [
+        {
+          "x": 742,
+          "y": 661,
+          "width": 25,
+          "height": 121
+        },
+        {
+          "x": 591,
+          "y": 662,
+          "width": 78,
+          "height": 123
+        },
+        {
+          "x": 812,
+          "y": 665,
+          "width": 69,
+          "height": 116
+        },
+        {
+          "x": 1023,
+          "y": 671,
+          "width": 22,
+          "height": 23
+        },
+        {
+          "x": 1128,
+          "y": 673,
+          "width": 23,
+          "height": 23
+        },
+        {
+          "x": 775,
+          "y": 677,
+          "width": 23,
+          "height": 23
+        },
+        {
+          "x": 1226,
+          "y": 697,
+          "width": 76,
+          "height": 82
+        },
+        {
+          "x": 879,
+          "y": 700,
+          "width": 75,
+          "height": 81
+        },
+        {
+          "x": 1060,
+          "y": 700,
+          "width": 63,
+          "height": 78
+        },
+        {
+          "x": 1160,
+          "y": 700,
+          "width": 68,
+          "height": 78
+        },
+        {
+          "x": 1130,
+          "y": 703,
+          "width": 23,
+          "height": 73
+        },
+        {
+          "x": 993,
+          "y": 705,
+          "width": 61,
+          "height": 110
+        },
+        {
+          "x": 777,
+          "y": 708,
+          "width": 23,
+          "height": 72
+        },
+        {
+          "x": 1310,
+          "y": 755,
+          "width": 24,
+          "height": 23
+        }
+      ],
+      "inkAreaPx": 25308,
+      "skeletonLengthPx": 1866.8,
+      "centroid": [
+        962.5,
+        737.0
+      ]
+    },
+    {
+      "candidateId": "C13",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "orange",
+      "region": {
+        "x": 992,
+        "y": 814,
+        "width": 319,
+        "height": 35
+      },
+      "ccIds": [
+        41
+      ],
+      "subRegions": [
+        {
+          "x": 992,
+          "y": 814,
+          "width": 319,
+          "height": 35
+        }
+      ],
+      "inkAreaPx": 6004,
+      "skeletonLengthPx": 392.9,
+      "centroid": [
+        1151.5,
+        831.5
+      ]
+    }
+  ]
+}

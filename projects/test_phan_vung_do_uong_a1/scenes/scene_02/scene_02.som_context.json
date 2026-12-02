@@ -1,0 +1,221 @@
+{
+  "sceneId": "scene_02",
+  "sceneDurationMs": 29590,
+  "storyboardContext": "STORYBOARD / SCENE SPECIFICATION (storyboard.md):\nSCENE 02 — Câu hỏi trắc nghiệm & Mẫu câu (00:36–01:06.5)\n\n| Thứ tự vẽ | Câu # | Thành phần cần vẽ | Chữ hiển thị chính xác | Ghi chú kiểm định AMSS v3.0 |\n|---:|---:|---|---|---|\n| 1 | #9 | Câu hỏi tiêu đề | `WHAT IS THIS?` | `role: \"title\"` |\n| 2 | #9 | Hình minh họa ly nước ép | — | `role: \"illustration\"` |\n| 3 | #10 | Lựa chọn 1 | `milk` | `role: \"text\"` (hiện trước nhịp nghỉ 3s) |\n| 4 | #11 | Lựa chọn 2 | `juice` | `role: \"text\"` (hiện trước nhịp nghỉ 3s) |\n| 5 | #12 | Dấu tích đáp án đúng `✓` | — | `role: \"checkmark\"` (chỉ hiện SAU nhịp nghỉ 3s) |\n| 6 | #13 | Câu mẫu | `I like juice.` | `role: \"text\"` |\n| 7 | #14 | Gạch chân nhấn mạnh dưới `juice` | — | `role: \"underline\"` (tách độc lập khỏi câu mẫu) |\n\nBRIEF SCENE MATRIX ROW:\n| **SCENE 02** | ~35s | Kiểm tra ghi nhớ + Mẫu câu | Câu hỏi `WHAT IS THIS?`, hình ly nước ép, 2 đáp án `milk` và `juice`, dấu tích `✓` ở `juice`, câu mẫu `I like juice.` (gạch chân cam dưới `juice`) |",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 500,
+      "endMs": 5310,
+      "durationMs": 4810,
+      "text": "Bây giờ hãy cùng thử trí nhớ qua một câu hỏi nhỏ: WHAT IS THIS?"
+    },
+    {
+      "index": 2,
+      "startMs": 5560,
+      "endMs": 9930,
+      "durationMs": 4370,
+      "text": "Nhìn hình ly nước cam này, đây là MILK hay JUICE?"
+    },
+    {
+      "index": 3,
+      "startMs": 10180,
+      "endMs": 12130,
+      "durationMs": 1950,
+      "text": "Bạn có ba giây để suy nghĩ nhé."
+    },
+    {
+      "index": 4,
+      "startMs": 12380,
+      "endMs": 13590,
+      "durationMs": 1210,
+      "text": "[PAUSE 3.0 SECONDS] Hết giờ rồi!"
+    },
+    {
+      "index": 5,
+      "startMs": 13840,
+      "endMs": 17110,
+      "durationMs": 3270,
+      "text": "Đáp án chính xác là JUICE — nước ép trái cây."
+    },
+    {
+      "index": 6,
+      "startMs": 17360,
+      "endMs": 22260,
+      "durationMs": 4900,
+      "text": "Để nói mình thích một loại đồ uống, bạn hãy dùng mẫu câu: I LIKE JUICE."
+    },
+    {
+      "index": 7,
+      "startMs": 22510,
+      "endMs": 26400,
+      "durationMs": 3890,
+      "text": "Nhớ nhấn vào tên đồ uống ở cuối câu: I LIKE JUICE!"
+    },
+    {
+      "index": 8,
+      "startMs": 26650,
+      "endMs": 27590,
+      "durationMs": 940,
+      "text": "Rất tốt!"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1337,
+        "y": 37,
+        "width": 248,
+        "height": 339
+      },
+      "skeletonLengthPx": 550.8
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 175,
+        "y": 136,
+        "width": 404,
+        "height": 145
+      },
+      "skeletonLengthPx": 1376.8
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "title",
+      "colorClass": "blue",
+      "region": {
+        "x": 634,
+        "y": 147,
+        "width": 30,
+        "height": 126
+      },
+      "skeletonLengthPx": 156.3
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 669,
+        "y": 145,
+        "width": 83,
+        "height": 127
+      },
+      "skeletonLengthPx": 281.3
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 798,
+        "y": 136,
+        "width": 173,
+        "height": 137
+      },
+      "skeletonLengthPx": 566.4
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "title",
+      "colorClass": "blue",
+      "region": {
+        "x": 984,
+        "y": 148,
+        "width": 186,
+        "height": 130
+      },
+      "skeletonLengthPx": 144.3
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1021,
+        "y": 146,
+        "width": 84,
+        "height": 126
+      },
+      "skeletonLengthPx": 288.3
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1120,
+        "y": 118,
+        "width": 85,
+        "height": 122
+      },
+      "skeletonLengthPx": 245.7
+    },
+    {
+      "candidateId": "C09",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 434,
+        "y": 419,
+        "width": 273,
+        "height": 133
+      },
+      "skeletonLengthPx": 802.2
+    },
+    {
+      "candidateId": "C10",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1011,
+        "y": 401,
+        "width": 144,
+        "height": 156
+      },
+      "skeletonLengthPx": 293.8
+    },
+    {
+      "candidateId": "C11",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 1155,
+        "y": 432,
+        "width": 328,
+        "height": 154
+      },
+      "skeletonLengthPx": 935.0
+    },
+    {
+      "candidateId": "C12",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 590,
+        "y": 660,
+        "width": 745,
+        "height": 154
+      },
+      "skeletonLengthPx": 1866.8
+    },
+    {
+      "candidateId": "C13",
+      "preliminaryType": "text",
+      "colorClass": "orange",
+      "region": {
+        "x": 992,
+        "y": 814,
+        "width": 319,
+        "height": 35
+      },
+      "skeletonLengthPx": 392.9
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "sceneId": "scene_02",
+  "sceneDurationMs": 27810,
+  "storyboardContext": "STORYBOARD / SCENE SPECIFICATION (storyboard.md):\nSCENE 02 — Father, mother, parents (00:25–01:05)\n\n**Learning purpose:** Name each parent and understand the collective word.\n\n| Draw order | Approx. timing | SRT cue(s) | Element to draw / reveal | Exact visible text | Animation / synchronization note |\n|---:|---|---:|---|---|---|\n| 1 | 00:25.7–00:29 | 6 | Scene title | `PARENTS` | Reveal title as the scene begins. |\n| 2 | 00:29–00:34 | 6 | Father portrait, one cohesive figure | `father` / `bố` | Draw portrait first; then reveal blue headword and teal Vietnamese gloss. |\n| 3 | 00:34–00:42 | 7 | Mother portrait, one cohesive figure | `mother` / `mẹ` | Keep the mother separate from the father portrait with a clear white gutter. |\n| 4 | 00:42–00:52 | 8 | Pair/group indicator connecting the two portraits | `parents` / `bố mẹ` | Reveal only after both portraits and individual labels are visible. |\n| 5 | 00:52–01:05 | 9 | Small visual grouping emphasis around both parents | No new text | Reinforce that `parents` means the two parents together; do not add an extra sentence. |\n\n**Text inventory:** `PARENTS` (T0); `father`, `mother`, `parents` (T2); `bố`, `mẹ`, `bố mẹ` (T5). Headwords blue, Vietnamese meanings teal.\n\n\nBRIEF SCENE MATRIX ROW:\n| SCENE 02 | 00:25–01:05 | 40s | Teach parents | `father` — bố; `mother` — mẹ; combined label `parents` — bố mẹ; father + mother group | Name father and mother, then explain the plural/group word parents |",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 200,
+      "endMs": 3240,
+      "durationMs": 3040,
+      "text": "Đầu tiên là FATHER, nghĩa là bố."
+    },
+    {
+      "index": 2,
+      "startMs": 3660,
+      "endMs": 6620,
+      "durationMs": 2960,
+      "text": "FATHER. Đây là người bố trong gia đình."
+    },
+    {
+      "index": 3,
+      "startMs": 7180,
+      "endMs": 10320,
+      "durationMs": 3140,
+      "text": "Tiếp theo là MOTHER, nghĩa là mẹ."
+    },
+    {
+      "index": 4,
+      "startMs": 10840,
+      "endMs": 14100,
+      "durationMs": 3260,
+      "text": "MOTHER. Hãy đọc lại một lần nữa nhé!"
+    },
+    {
+      "index": 5,
+      "startMs": 14700,
+      "endMs": 18260,
+      "durationMs": 3560,
+      "text": "Khi nói cả bố và mẹ, chúng ta dùng từ PARENTS."
+    },
+    {
+      "index": 6,
+      "startMs": 18680,
+      "endMs": 20840,
+      "durationMs": 2160,
+      "text": "PARENTS có nghĩa là bố mẹ."
+    },
+    {
+      "index": 7,
+      "startMs": 21400,
+      "endMs": 24800,
+      "durationMs": 3400,
+      "text": "FATHER và MOTHER là hai thành viên riêng lẻ."
+    },
+    {
+      "index": 8,
+      "startMs": 25040,
+      "endMs": 27760,
+      "durationMs": 2720,
+      "text": "Còn PARENTS là cách gọi chung cả hai người."
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 521,
+        "y": 42,
+        "width": 53,
+        "height": 123
+      },
+      "skeletonLengthPx": 120.0
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "title",
+      "colorClass": "black",
+      "region": {
+        "x": 592,
+        "y": 62,
+        "width": 405,
+        "height": 85
+      },
+      "skeletonLengthPx": 1337.3
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 1012,
+        "y": 36,
+        "width": 55,
+        "height": 126
+      },
+      "skeletonLengthPx": 127.8
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 408,
+        "y": 177,
+        "width": 258,
+        "height": 291
+      },
+      "skeletonLengthPx": 1099.6
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 956,
+        "y": 188,
+        "width": 229,
+        "height": 279
+      },
+      "skeletonLengthPx": 1537.3
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 439,
+        "y": 475,
+        "width": 212,
+        "height": 69
+      },
+      "skeletonLengthPx": 668.4
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 946,
+        "y": 475,
+        "width": 240,
+        "height": 69
+      },
+      "skeletonLengthPx": 676.5
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 509,
+        "y": 547,
+        "width": 77,
+        "height": 67
+      },
+      "skeletonLengthPx": 246.4
+    },
+    {
+      "candidateId": "C09",
+      "preliminaryType": "connector",
+      "colorClass": "black",
+      "region": {
+        "x": 539,
+        "y": 619,
+        "width": 529,
+        "height": 82
+      },
+      "skeletonLengthPx": 718.7
+    },
+    {
+      "candidateId": "C10",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 1020,
+        "y": 562,
+        "width": 91,
+        "height": 54
+      },
+      "skeletonLengthPx": 262.6
+    },
+    {
+      "candidateId": "C11",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 672,
+        "y": 708,
+        "width": 255,
+        "height": 92
+      },
+      "skeletonLengthPx": 739.6
+    },
+    {
+      "candidateId": "C12",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 710,
+        "y": 787,
+        "width": 180,
+        "height": 77
+      },
+      "skeletonLengthPx": 503.0
+    }
+  ]
+}

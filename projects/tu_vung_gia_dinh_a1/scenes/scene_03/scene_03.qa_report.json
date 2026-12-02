@@ -1,0 +1,65 @@
+{
+  "sceneId": "scene_03",
+  "passedAll": true,
+  "score": "13/13",
+  "elementCount": 8,
+  "criteria": {
+    "G1_ink_coverage": {
+      "passed": true,
+      "coveragePercent": 100.0,
+      "orphanCcCount": 0
+    },
+    "G2_zero_overlap": {
+      "passed": true,
+      "pixelConflicts": 0,
+      "illegalOverlaps": []
+    },
+    "G3_tight_fit_zero_clipping": {
+      "passed": true,
+      "clippedComponents": 0
+    },
+    "G4_subtitle_safe_zone": {
+      "passed": true,
+      "violatingComponents": 0
+    },
+    "S1_single_line_text": {
+      "passed": true,
+      "violations": []
+    },
+    "S2_entity_purity": {
+      "passed": true,
+      "impureElements": []
+    },
+    "S3_illustration_cohesiveness": {
+      "passed": true,
+      "leakedInternalParts": 0
+    },
+    "S4_emphasis_marks_isolation": {
+      "passed": true,
+      "swallowedMarks": []
+    },
+    "P1_zero_pen_jump": {
+      "passed": true,
+      "jumpViolations": []
+    },
+    "P2_natural_pen_velocity": {
+      "passed": true,
+      "anomalies": []
+    },
+    "T1_pedagogical_sequence": {
+      "passed": true,
+      "containerOrderViolations": []
+    },
+    "T2_quiz_pause_gate": {
+      "passed": true,
+      "answerGateMs": null,
+      "prematureAnswerLeaks": []
+    },
+    "T3_temporal_monotonicity": {
+      "passed": true,
+      "cleanWhiteFirstFrame": true,
+      "hasEndGazeHold": true,
+      "temporalOverlaps": []
+    }
+  }
+}

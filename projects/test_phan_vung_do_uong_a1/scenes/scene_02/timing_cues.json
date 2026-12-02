@@ -1,0 +1,61 @@
+{
+  "totalDurationMs": 29590,
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 500,
+      "endMs": 5310,
+      "durationMs": 4810,
+      "text": "Bây giờ hãy cùng thử trí nhớ qua một câu hỏi nhỏ: WHAT IS THIS?"
+    },
+    {
+      "index": 2,
+      "startMs": 5560,
+      "endMs": 9930,
+      "durationMs": 4370,
+      "text": "Nhìn hình ly nước cam này, đây là MILK hay JUICE?"
+    },
+    {
+      "index": 3,
+      "startMs": 10180,
+      "endMs": 12130,
+      "durationMs": 1950,
+      "text": "Bạn có ba giây để suy nghĩ nhé."
+    },
+    {
+      "index": 4,
+      "startMs": 12380,
+      "endMs": 13590,
+      "durationMs": 1210,
+      "text": "[PAUSE 3.0 SECONDS] Hết giờ rồi!"
+    },
+    {
+      "index": 5,
+      "startMs": 13840,
+      "endMs": 17110,
+      "durationMs": 3270,
+      "text": "Đáp án chính xác là JUICE — nước ép trái cây."
+    },
+    {
+      "index": 6,
+      "startMs": 17360,
+      "endMs": 22260,
+      "durationMs": 4900,
+      "text": "Để nói mình thích một loại đồ uống, bạn hãy dùng mẫu câu: I LIKE JUICE."
+    },
+    {
+      "index": 7,
+      "startMs": 22510,
+      "endMs": 26400,
+      "durationMs": 3890,
+      "text": "Nhớ nhấn vào tên đồ uống ở cuối câu: I LIKE JUICE!"
+    },
+    {
+      "index": 8,
+      "startMs": 26650,
+      "endMs": 27590,
+      "durationMs": 940,
+      "text": "Rất tốt!"
+    }
+  ]
+}

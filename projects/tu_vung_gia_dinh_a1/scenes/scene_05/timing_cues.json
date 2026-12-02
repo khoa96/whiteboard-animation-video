@@ -1,95 +1,95 @@
 {
-  "totalDurationMs": 44210,
+  "totalDurationMs": 44760,
   "cues": [
     {
       "index": 1,
-      "startMs": 120,
-      "endMs": 1350,
-      "durationMs": 1230,
+      "startMs": 0,
+      "endMs": 1500,
+      "durationMs": 1500,
       "text": "Bây giờ thử nhớ lại nhé."
     },
     {
       "index": 2,
-      "startMs": 1450,
-      "endMs": 5050,
-      "durationMs": 3600,
+      "startMs": 2800,
+      "endMs": 6500,
+      "durationMs": 3700,
       "text": "Nhìn hình và trả lời câu hỏi: WHO IS SHE?"
     },
     {
       "index": 3,
-      "startMs": 5150,
-      "endMs": 7050,
-      "durationMs": 1900,
+      "startMs": 7300,
+      "endMs": 8900,
+      "durationMs": 1600,
       "text": "Bạn có ba giây để nghĩ."
     },
     {
       "index": 4,
-      "startMs": 7200,
-      "endMs": 9300,
-      "durationMs": 2100,
+      "startMs": 9300,
+      "endMs": 11600,
+      "durationMs": 2300,
       "text": "Một... hai..."
     },
     {
       "index": 5,
-      "startMs": 9400,
-      "endMs": 13050,
-      "durationMs": 3650,
+      "startMs": 12000,
+      "endMs": 14700,
+      "durationMs": 2700,
       "text": "ba... Đáp án là MOTHER."
     },
     {
       "index": 6,
-      "startMs": 13200,
-      "endMs": 15350,
-      "durationMs": 2150,
+      "startMs": 15100,
+      "endMs": 17300,
+      "durationMs": 2200,
       "text": "Rất tốt! Cô ấy là mẹ."
     },
     {
       "index": 7,
-      "startMs": 15500,
-      "endMs": 22200,
-      "durationMs": 6700,
+      "startMs": 17800,
+      "endMs": 23100,
+      "durationMs": 5300,
       "text": "Khi muốn giới thiệu một người, bạn có thể nói: THIS IS MY, nghĩa là đây là..."
     },
     {
       "index": 8,
-      "startMs": 22350,
-      "endMs": 24350,
-      "durationMs": 2000,
+      "startMs": 23500,
+      "endMs": 25400,
+      "durationMs": 1900,
       "text": "THIS IS MY FATHER."
     },
     {
       "index": 9,
-      "startMs": 24400,
-      "endMs": 26400,
-      "durationMs": 2000,
+      "startMs": 25700,
+      "endMs": 27200,
+      "durationMs": 1500,
       "text": "Đây là bố của tôi."
     },
     {
       "index": 10,
-      "startMs": 26500,
-      "endMs": 28900,
-      "durationMs": 2400,
+      "startMs": 27500,
+      "endMs": 29800,
+      "durationMs": 2300,
       "text": "THIS IS MY GRANDMOTHER."
     },
     {
       "index": 11,
-      "startMs": 29000,
-      "endMs": 30850,
-      "durationMs": 1850,
+      "startMs": 30100,
+      "endMs": 31500,
+      "durationMs": 1400,
       "text": "Đây là bà của tôi."
     },
     {
       "index": 12,
-      "startMs": 31000,
-      "endMs": 43100,
-      "durationMs": 12100,
+      "startMs": 31800,
+      "endMs": 43800,
+      "durationMs": 12000,
       "text": "Cùng ôn lại nhé: FATHER, MOTHER, PARENTS, BROTHER, SISTER, GRANDFATHER, GRANDMOTHER và GRANDPARENTS."
     },
     {
       "index": 13,
-      "startMs": 43250,
-      "endMs": 44650,
-      "durationMs": 1400,
+      "startMs": 44100,
+      "endMs": 45150,
+      "durationMs": 1050,
       "text": "Hẹn gặp lại!"
     }
   ]

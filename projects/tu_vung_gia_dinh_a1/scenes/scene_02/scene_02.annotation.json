@@ -1,7 +1,7 @@
 {
   "sceneId": "scene_02",
   "imagePath": "scene_02.png",
-  "sceneDurationMs": 27810,
+  "sceneDurationMs": 28560,
   "canvas": {
     "width": 1920,
     "height": 1080
@@ -10,156 +10,777 @@
     {
       "id": "el-01-el-01-title",
       "sequence": 1,
-      "label": "Title: PARENTS with accent marks",
-      "elementType": "text",
-      "type": "text",
+      "label": "Tiêu đề: PARENTS",
+      "role": "title",
+      "elementType": "title",
+      "type": "title",
       "colorMode": "auto",
       "action": "write_text",
+      "ccIds": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "subRegions": [
+        {
+          "x": 593,
+          "y": 63,
+          "width": 57,
+          "height": 83
+        },
+        {
+          "x": 641,
+          "y": 63,
+          "width": 63,
+          "height": 83
+        },
+        {
+          "x": 705,
+          "y": 64,
+          "width": 59,
+          "height": 81
+        },
+        {
+          "x": 767,
+          "y": 65,
+          "width": 53,
+          "height": 79
+        },
+        {
+          "x": 822,
+          "y": 64,
+          "width": 60,
+          "height": 80
+        },
+        {
+          "x": 884,
+          "y": 65,
+          "width": 63,
+          "height": 80
+        },
+        {
+          "x": 942,
+          "y": 64,
+          "width": 54,
+          "height": 81
+        }
+      ],
       "region": {
-        "x": 519,
-        "y": 36,
-        "width": 549,
-        "height": 131
+        "x": 592,
+        "y": 62,
+        "width": 405,
+        "height": 85
       },
       "reveal": {
         "startMs": 200,
-        "durationMs": 1520,
+        "durationMs": 1434,
+        "direction": "left_to_right",
         "drawingStyle": "stroke",
         "colorStroke": true,
         "strokeWidth": 3
-      }
+      },
+      "skeletonLengthPx": 1337.3
     },
     {
-      "id": "el-02-el-02-father-portrait",
+      "id": "el-02-el-02-illustration",
       "sequence": 2,
-      "label": "Illustration: Father portrait",
+      "label": "Hình minh họa: Người bố",
+      "role": "illustration",
       "elementType": "illustration",
       "type": "illustration",
       "colorMode": "auto",
       "action": "draw_new",
+      "ccIds": [
+        14,
+        20,
+        21,
+        27,
+        28,
+        29,
+        31,
+        32
+      ],
+      "subRegions": [
+        {
+          "x": 409,
+          "y": 178,
+          "width": 256,
+          "height": 289
+        },
+        {
+          "x": 565,
+          "y": 268,
+          "width": 15,
+          "height": 19
+        },
+        {
+          "x": 516,
+          "y": 270,
+          "width": 15,
+          "height": 19
+        },
+        {
+          "x": 570,
+          "y": 309,
+          "width": 14,
+          "height": 18
+        },
+        {
+          "x": 515,
+          "y": 310,
+          "width": 15,
+          "height": 21
+        },
+        {
+          "x": 523,
+          "y": 317,
+          "width": 52,
+          "height": 15
+        },
+        {
+          "x": 542,
+          "y": 331,
+          "width": 20,
+          "height": 10
+        },
+        {
+          "x": 545,
+          "y": 373,
+          "width": 18,
+          "height": 16
+        }
+      ],
       "region": {
-        "x": 406,
-        "y": 175,
-        "width": 261,
-        "height": 292
+        "x": 408,
+        "y": 177,
+        "width": 258,
+        "height": 291
       },
       "reveal": {
-        "startMs": 1720,
-        "durationMs": 1520,
+        "startMs": 1794,
+        "durationMs": 1301,
+        "direction": "left_to_right",
         "drawingStyle": "stroke",
         "colorStroke": true,
         "strokeWidth": 3
-      }
+      },
+      "skeletonLengthPx": 1099.6
     },
     {
-      "id": "el-03-el-03-father-text",
+      "id": "el-03-el-03-text",
       "sequence": 3,
-      "label": "Text: father / bố",
+      "label": "Từ tiếng Anh: father",
+      "role": "text",
       "elementType": "text",
       "type": "text",
       "colorMode": "auto",
       "action": "write_text",
+      "ccIds": [
+        33,
+        34,
+        37,
+        38,
+        39
+      ],
+      "subRegions": [
+        {
+          "x": 440,
+          "y": 476,
+          "width": 36,
+          "height": 66
+        },
+        {
+          "x": 506,
+          "y": 476,
+          "width": 73,
+          "height": 67
+        },
+        {
+          "x": 472,
+          "y": 497,
+          "width": 38,
+          "height": 46
+        },
+        {
+          "x": 577,
+          "y": 497,
+          "width": 39,
+          "height": 46
+        },
+        {
+          "x": 615,
+          "y": 497,
+          "width": 35,
+          "height": 46
+        }
+      ],
       "region": {
-        "x": 436,
-        "y": 474,
-        "width": 216,
-        "height": 142
+        "x": 439,
+        "y": 475,
+        "width": 212,
+        "height": 69
       },
       "reveal": {
         "startMs": 3660,
-        "durationMs": 2960,
+        "durationMs": 1657,
+        "direction": "left_to_right",
         "drawingStyle": "stroke",
         "colorStroke": true,
         "strokeWidth": 3
-      }
-    },
-    {
-      "id": "el-04-el-04-mother-portrait",
-      "sequence": 4,
-      "label": "Illustration: Mother portrait",
-      "elementType": "illustration",
-      "type": "illustration",
-      "colorMode": "auto",
-      "action": "draw_new",
-      "region": {
-        "x": 954,
-        "y": 186,
-        "width": 233,
-        "height": 282
       },
-      "reveal": {
-        "startMs": 7180,
-        "durationMs": 3140,
-        "drawingStyle": "stroke",
-        "colorStroke": true,
-        "strokeWidth": 3
-      }
+      "skeletonLengthPx": 668.4
     },
     {
-      "id": "el-05-el-05-mother-text",
-      "sequence": 5,
-      "label": "Text: mother / mẹ",
+      "id": "el-04-el-04-text",
+      "sequence": 4,
+      "label": "Nghĩa tiếng Việt: bố",
+      "role": "text",
       "elementType": "text",
       "type": "text",
       "colorMode": "auto",
       "action": "write_text",
+      "ccIds": [
+        44,
+        45,
+        48
+      ],
+      "subRegions": [
+        {
+          "x": 548,
+          "y": 548,
+          "width": 37,
+          "height": 27
+        },
+        {
+          "x": 510,
+          "y": 553,
+          "width": 35,
+          "height": 60
+        },
+        {
+          "x": 544,
+          "y": 572,
+          "width": 36,
+          "height": 41
+        }
+      ],
       "region": {
-        "x": 944,
-        "y": 478,
-        "width": 243,
-        "height": 140
+        "x": 509,
+        "y": 547,
+        "width": 77,
+        "height": 67
       },
       "reveal": {
-        "startMs": 10840,
-        "durationMs": 3260,
+        "startMs": 5502,
+        "durationMs": 1006,
+        "direction": "left_to_right",
         "drawingStyle": "stroke",
         "colorStroke": true,
         "strokeWidth": 3
-      }
+      },
+      "skeletonLengthPx": 246.4
     },
     {
-      "id": "el-06-el-06-connector-bracket",
+      "id": "el-05-el-05-illustration",
+      "sequence": 5,
+      "label": "Hình minh họa: Người mẹ",
+      "role": "illustration",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "ccIds": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        22,
+        23,
+        24,
+        25,
+        26,
+        30
+      ],
+      "subRegions": [
+        {
+          "x": 957,
+          "y": 189,
+          "width": 227,
+          "height": 277
+        },
+        {
+          "x": 1030,
+          "y": 200,
+          "width": 53,
+          "height": 20
+        },
+        {
+          "x": 1003,
+          "y": 219,
+          "width": 65,
+          "height": 44
+        },
+        {
+          "x": 1091,
+          "y": 227,
+          "width": 30,
+          "height": 43
+        },
+        {
+          "x": 1067,
+          "y": 263,
+          "width": 30,
+          "height": 14
+        },
+        {
+          "x": 1027,
+          "y": 278,
+          "width": 15,
+          "height": 20
+        },
+        {
+          "x": 1073,
+          "y": 278,
+          "width": 15,
+          "height": 20
+        },
+        {
+          "x": 1041,
+          "y": 283,
+          "width": 20,
+          "height": 35
+        },
+        {
+          "x": 1073,
+          "y": 295,
+          "width": 28,
+          "height": 18
+        },
+        {
+          "x": 1015,
+          "y": 296,
+          "width": 25,
+          "height": 17
+        },
+        {
+          "x": 1035,
+          "y": 318,
+          "width": 47,
+          "height": 31
+        }
+      ],
+      "region": {
+        "x": 956,
+        "y": 188,
+        "width": 229,
+        "height": 279
+      },
+      "reveal": {
+        "startMs": 7180,
+        "durationMs": 1360,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 1537.3
+    },
+    {
+      "id": "el-06-el-06-text",
       "sequence": 6,
-      "label": "Connector: Curly bracket uniting parents",
+      "label": "Từ tiếng Anh: mother",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        35,
+        36,
+        40,
+        41,
+        42,
+        43
+      ],
+      "subRegions": [
+        {
+          "x": 1041,
+          "y": 477,
+          "width": 37,
+          "height": 66
+        },
+        {
+          "x": 1075,
+          "y": 476,
+          "width": 39,
+          "height": 67
+        },
+        {
+          "x": 947,
+          "y": 497,
+          "width": 59,
+          "height": 46
+        },
+        {
+          "x": 1007,
+          "y": 497,
+          "width": 38,
+          "height": 46
+        },
+        {
+          "x": 1112,
+          "y": 497,
+          "width": 38,
+          "height": 46
+        },
+        {
+          "x": 1150,
+          "y": 497,
+          "width": 35,
+          "height": 46
+        }
+      ],
+      "region": {
+        "x": 946,
+        "y": 475,
+        "width": 240,
+        "height": 69
+      },
+      "reveal": {
+        "startMs": 8692,
+        "durationMs": 902,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 676.5
+    },
+    {
+      "id": "el-07-el-07-text",
+      "sequence": 7,
+      "label": "Nghĩa tiếng Việt: mẹ",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        46,
+        47
+      ],
+      "subRegions": [
+        {
+          "x": 1021,
+          "y": 563,
+          "width": 55,
+          "height": 41
+        },
+        {
+          "x": 1074,
+          "y": 563,
+          "width": 36,
+          "height": 52
+        }
+      ],
+      "region": {
+        "x": 1020,
+        "y": 562,
+        "width": 91,
+        "height": 54
+      },
+      "reveal": {
+        "startMs": 9695,
+        "durationMs": 562,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 262.6
+    },
+    {
+      "id": "el-08-el-08-connector",
+      "sequence": 8,
+      "label": "Dấu ngoặc nhọn kết nối",
+      "role": "connector",
+      "elementType": "connector",
+      "type": "connector",
+      "colorMode": "auto",
+      "action": "connect_arrow",
+      "ccIds": [
+        49
+      ],
+      "subRegions": [
+        {
+          "x": 540,
+          "y": 620,
+          "width": 527,
+          "height": 80
+        }
+      ],
+      "region": {
+        "x": 539,
+        "y": 619,
+        "width": 529,
+        "height": 82
+      },
+      "reveal": {
+        "startMs": 14700,
+        "durationMs": 1450,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 718.7
+    },
+    {
+      "id": "el-09-el-09-text",
+      "sequence": 9,
+      "label": "Từ tiếng Anh: parents",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "subRegions": [
+        {
+          "x": 856,
+          "y": 709,
+          "width": 38,
+          "height": 66
+        },
+        {
+          "x": 750,
+          "y": 729,
+          "width": 34,
+          "height": 46
+        },
+        {
+          "x": 821,
+          "y": 729,
+          "width": 37,
+          "height": 46
+        },
+        {
+          "x": 891,
+          "y": 729,
+          "width": 35,
+          "height": 46
+        },
+        {
+          "x": 673,
+          "y": 730,
+          "width": 41,
+          "height": 69
+        },
+        {
+          "x": 711,
+          "y": 730,
+          "width": 38,
+          "height": 45
+        },
+        {
+          "x": 781,
+          "y": 730,
+          "width": 39,
+          "height": 45
+        }
+      ],
+      "region": {
+        "x": 672,
+        "y": 708,
+        "width": 255,
+        "height": 92
+      },
+      "reveal": {
+        "startMs": 16467,
+        "durationMs": 1613,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 739.6
+    },
+    {
+      "id": "el-10-el-10-text",
+      "sequence": 10,
+      "label": "Nghĩa tiếng Việt: bố mẹ",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "subRegions": [
+        {
+          "x": 749,
+          "y": 788,
+          "width": 37,
+          "height": 26
+        },
+        {
+          "x": 711,
+          "y": 794,
+          "width": 34,
+          "height": 59
+        },
+        {
+          "x": 745,
+          "y": 812,
+          "width": 36,
+          "height": 41
+        },
+        {
+          "x": 799,
+          "y": 812,
+          "width": 55,
+          "height": 41
+        },
+        {
+          "x": 853,
+          "y": 812,
+          "width": 36,
+          "height": 51
+        }
+      ],
+      "region": {
+        "x": 710,
+        "y": 787,
+        "width": 180,
+        "height": 77
+      },
+      "reveal": {
+        "startMs": 18680,
+        "durationMs": 1944,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 503.0
+    },
+    {
+      "id": "el-11-el-11-accent",
+      "sequence": 11,
+      "label": "Tia nhấn cam bên trái tiêu đề PARENTS",
+      "role": "accent",
       "elementType": "accent",
       "type": "accent",
       "colorMode": "auto",
       "action": "highlight",
+      "ccIds": [
+        2,
+        11,
+        13
+      ],
+      "subRegions": [
+        {
+          "x": 536,
+          "y": 43,
+          "width": 33,
+          "height": 30
+        },
+        {
+          "x": 522,
+          "y": 97,
+          "width": 39,
+          "height": 17
+        },
+        {
+          "x": 543,
+          "y": 136,
+          "width": 30,
+          "height": 28
+        }
+      ],
       "region": {
-        "x": 537,
-        "y": 617,
-        "width": 533,
-        "height": 85
+        "x": 521,
+        "y": 42,
+        "width": 53,
+        "height": 123
       },
       "reveal": {
-        "startMs": 14700,
-        "durationMs": 3560,
+        "startMs": 25040,
+        "durationMs": 584,
+        "direction": "left_to_right",
         "drawingStyle": "stroke",
         "colorStroke": true,
         "strokeWidth": 3
-      }
+      },
+      "skeletonLengthPx": 120.0
     },
     {
-      "id": "el-07-el-07-parents-text",
-      "sequence": 7,
-      "label": "Text: parents / bố mẹ",
-      "elementType": "text",
-      "type": "text",
+      "id": "el-12-el-12-accent",
+      "sequence": 12,
+      "label": "Tia nhấn cam bên phải tiêu đề PARENTS",
+      "role": "accent",
+      "elementType": "accent",
+      "type": "accent",
       "colorMode": "auto",
-      "action": "write_text",
+      "action": "highlight",
+      "ccIds": [
+        1,
+        10,
+        12
+      ],
+      "subRegions": [
+        {
+          "x": 1013,
+          "y": 37,
+          "width": 32,
+          "height": 29
+        },
+        {
+          "x": 1026,
+          "y": 87,
+          "width": 40,
+          "height": 18
+        },
+        {
+          "x": 1015,
+          "y": 134,
+          "width": 31,
+          "height": 27
+        }
+      ],
       "region": {
-        "x": 670,
-        "y": 706,
-        "width": 258,
-        "height": 159
+        "x": 1012,
+        "y": 36,
+        "width": 55,
+        "height": 126
       },
       "reveal": {
-        "startMs": 18680,
-        "durationMs": 2160,
+        "startMs": 26379,
+        "durationMs": 601,
+        "direction": "left_to_right",
         "drawingStyle": "stroke",
         "colorStroke": true,
         "strokeWidth": 3
-      }
+      },
+      "skeletonLengthPx": 127.8
     }
   ]
 }

@@ -1,0 +1,140 @@
+{
+  "sceneId": "scene_01",
+  "sceneDurationMs": 15610,
+  "storyboardContext": "STORYBOARD / SCENE SPECIFICATION (storyboard.md):\nSCENE 01 — Hook and topic (00:00–00:25)\n\n**Learning purpose:** Establish the topic and create an immediate visual context.\n\n| Draw order | Approx. timing | SRT cue(s) | Element to draw / reveal | Exact visible text | Animation / synchronization note |\n|---:|---|---:|---|---|---|\n| 1 | 00:00.7–00:04 | 2 | Main title | `FAMILY` | Draw title first as narration introduces the topic. |\n| 2 | 00:04–00:07 | 2 | Vietnamese gloss beneath title | `Gia đình` | Reveal after the English title; smaller teal supporting text. |\n| 3 | 00:07–00:14 | 3 | One cohesive family-of-four illustration | None | Draw parents, son and daughter as one grouped family scene; avoid disconnected body parts. |\n| 4 | 00:14–00:25 | 4 | Orange emphasis accents around the title / group | No new text | Use only a few isolated accent strokes; keep the composition uncluttered. |\n\n**Text inventory:** `FAMILY` (T0, black); `Gia đình` (T5, teal).\n\n\nBRIEF SCENE MATRIX ROW:\n| SCENE 01 | 00:00–00:25 | 25s | Hook and establish topic | Title `FAMILY`, Vietnamese gloss `Gia đình`, one cohesive family-of-four illustration | Invite learner to name family members; promise eight useful words |",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 200,
+      "endMs": 1360,
+      "durationMs": 1160,
+      "text": "Nhìn bức tranh này nhé!"
+    },
+    {
+      "index": 2,
+      "startMs": 1540,
+      "endMs": 4400,
+      "durationMs": 2860,
+      "text": "Bạn có thể gọi tên những người trong gia đình bằng tiếng Anh không?"
+    },
+    {
+      "index": 3,
+      "startMs": 5020,
+      "endMs": 8550,
+      "durationMs": 3530,
+      "text": "Trong ba phút, chúng ta sẽ học tám từ vựng rất quen thuộc về gia đình."
+    },
+    {
+      "index": 4,
+      "startMs": 8900,
+      "endMs": 13350,
+      "durationMs": 4450,
+      "text": "Chúng ta bắt đầu với từ FAMILY, nghĩa là gia đình."
+    },
+    {
+      "index": 5,
+      "startMs": 13700,
+      "endMs": 15500,
+      "durationMs": 1800,
+      "text": "Hãy cùng nhìn và đọc theo nhé!"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 471,
+        "y": 47,
+        "width": 208,
+        "height": 377
+      },
+      "skeletonLengthPx": 384.9
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 1284,
+        "y": 37,
+        "width": 165,
+        "height": 273
+      },
+      "skeletonLengthPx": 280.9
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "title",
+      "colorClass": "black",
+      "region": {
+        "x": 709,
+        "y": 96,
+        "width": 551,
+        "height": 144
+      },
+      "skeletonLengthPx": 1664.4
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 774,
+        "y": 260,
+        "width": 422,
+        "height": 113
+      },
+      "skeletonLengthPx": 1294.1
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 1294,
+        "y": 339,
+        "width": 53,
+        "height": 71
+      },
+      "skeletonLengthPx": 91.2
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 820,
+        "y": 398,
+        "width": 179,
+        "height": 462
+      },
+      "skeletonLengthPx": 1100.0
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1010,
+        "y": 425,
+        "width": 347,
+        "height": 436
+      },
+      "skeletonLengthPx": 1720.4
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 660,
+        "y": 521,
+        "width": 141,
+        "height": 342
+      },
+      "skeletonLengthPx": 762.2
+    }
+  ]
+}

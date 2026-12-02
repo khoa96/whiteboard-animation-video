@@ -1,46 +1,46 @@
 {
-  "totalDurationMs": 21360,
+  "totalDurationMs": 19420,
   "cues": [
     {
       "index": 1,
-      "startMs": 240,
-      "endMs": 2050,
-      "durationMs": 1810,
+      "startMs": 100,
+      "endMs": 1740,
+      "durationMs": 1640,
       "text": "Bây giờ là anh chị em."
     },
     {
       "index": 2,
-      "startMs": 2720,
-      "endMs": 5150,
-      "durationMs": 2430,
+      "startMs": 2300,
+      "endMs": 5100,
+      "durationMs": 2800,
       "text": "BROTHER là anh hoặc em trai."
     },
     {
       "index": 3,
-      "startMs": 5820,
-      "endMs": 10460,
-      "durationMs": 4640,
+      "startMs": 6050,
+      "endMs": 9850,
+      "durationMs": 3800,
       "text": "BROTHER. Còn SISTER là chị hoặc em gái."
     },
     {
       "index": 4,
-      "startMs": 11000,
-      "endMs": 14280,
-      "durationMs": 3280,
+      "startMs": 10100,
+      "endMs": 13450,
+      "durationMs": 3350,
       "text": "SISTER. Hãy nhìn hình để ghi nhớ hai từ này."
     },
     {
       "index": 5,
-      "startMs": 14860,
-      "endMs": 19300,
-      "durationMs": 4440,
+      "startMs": 13950,
+      "endMs": 17450,
+      "durationMs": 3500,
       "text": "BROTHER là anh em trai; SISTER là chị em gái."
     },
     {
       "index": 6,
-      "startMs": 19860,
-      "endMs": 21360,
-      "durationMs": 1500,
+      "startMs": 17800,
+      "endMs": 19350,
+      "durationMs": 1550,
       "text": "Bạn thử đọc cả hai từ nhé!"
     }
   ]

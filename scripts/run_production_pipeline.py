@@ -33,8 +33,9 @@ import universal_ai_segmenter  # noqa: E402
 import subtitle_styler  # noqa: E402
 
 HAND_PATH = REPO_ROOT / "assets" / "drawing-hand.png"
-VENV_PY = REPO_ROOT / ".venv" / "bin" / "python"
-PYTHON_BIN = str(VENV_PY) if VENV_PY.exists() else sys.executable
+_WIN_PY = REPO_ROOT / ".venv" / "Scripts" / "python.exe"
+_UNIX_PY = REPO_ROOT / ".venv" / "bin" / "python"
+PYTHON_BIN = str(_WIN_PY) if _WIN_PY.exists() else (str(_UNIX_PY) if _UNIX_PY.exists() else sys.executable)
 
 
 def resolve_project_dir(raw_path: str) -> Path:

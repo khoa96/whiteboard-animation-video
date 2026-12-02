@@ -1,0 +1,76 @@
+{
+  "elements": [
+    {
+      "sources": ["C02"],
+      "label": "Tiêu đề: GRANDPARENTS",
+      "role": "title",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C01"],
+      "label": "Ngôi sao nhấn tiêu đề (trái)",
+      "role": "accent",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C03"],
+      "label": "Ngôi sao nhấn tiêu đề (phải)",
+      "role": "accent",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C04"],
+      "label": "Hình minh họa: ông",
+      "role": "illustration",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C06"],
+      "label": "Từ vựng: grandfather",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C08"],
+      "label": "Nghĩa: ông",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C05"],
+      "label": "Hình minh họa: bà",
+      "role": "illustration",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C07"],
+      "label": "Từ vựng: grandmother",
+      "role": "text",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C09"],
+      "label": "Nghĩa: bà",
+      "role": "text",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C10"],
+      "label": "Khung ngoặc mũi tên gộp chung",
+      "role": "connector",
+      "cue_index": 7
+    },
+    {
+      "sources": ["C11"],
+      "label": "Từ vựng: grandparents",
+      "role": "text",
+      "cue_index": 7
+    },
+    {
+      "sources": ["C12"],
+      "label": "Nghĩa: ông bà",
+      "role": "text",
+      "cue_index": 7
+    }
+  ]
+}

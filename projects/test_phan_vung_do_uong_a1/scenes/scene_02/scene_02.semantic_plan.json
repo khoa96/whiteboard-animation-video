@@ -1,0 +1,46 @@
+{
+  "elements": [
+    {
+      "sources": ["C02", "C03", "C04", "C05", "C06", "C07", "C08"],
+      "label": "Câu hỏi: WHAT IS THIS?",
+      "role": "title",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C01"],
+      "label": "Hình minh họa ly nước ép cam",
+      "role": "illustration",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C09"],
+      "label": "Lựa chọn 1: milk",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C11"],
+      "label": "Lựa chọn 2: juice",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C10"],
+      "label": "Dấu tích đáp án đúng ✓",
+      "role": "checkmark",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C12"],
+      "label": "Câu mẫu: I like juice.",
+      "role": "text",
+      "cue_index": 5
+    },
+    {
+      "sources": ["C13"],
+      "label": "Dấu gạch chân nhấn mạnh dưới từ juice",
+      "role": "underline",
+      "cue_index": 6
+    }
+  ]
+}

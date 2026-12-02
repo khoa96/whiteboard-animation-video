@@ -202,8 +202,9 @@ class WhiteboardPreviewHandler(http.server.SimpleHTTPRequestHandler):
         img_path = next((p for p in possible_imgs if p.exists()), None)
         if img_path:
             out_regions = parent_dir / f"{stem}_regions.png"
-            venv_py = REPO_ROOT / ".venv/bin/python"
-            py_bin = str(venv_py) if venv_py.exists() else sys.executable
+            win_py = REPO_ROOT / ".venv" / "Scripts" / "python.exe"
+            unix_py = REPO_ROOT / ".venv" / "bin" / "python"
+            py_bin = str(win_py) if win_py.exists() else (str(unix_py) if unix_py.exists() else sys.executable)
             res = subprocess.run([
                 py_bin,
                 str(REPO_ROOT / "scripts/render_annotation_preview.py"),

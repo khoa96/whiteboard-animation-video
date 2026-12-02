@@ -1,0 +1,82 @@
+{
+  "totalDurationMs": 33870,
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 180,
+      "endMs": 4150,
+      "durationMs": 3970,
+      "text": "Hôm nay chúng ta cùng học ba từ vựng về đồ uống quen thuộc: DRINKS!"
+    },
+    {
+      "index": 2,
+      "startMs": 4500,
+      "endMs": 6880,
+      "durationMs": 2380,
+      "text": "Hãy nhìn vào bảng tổng hợp đồ uống ngay sau đây nhé."
+    },
+    {
+      "index": 3,
+      "startMs": 7500,
+      "endMs": 9450,
+      "durationMs": 1950,
+      "text": "Đầu tiên là WATER."
+    },
+    {
+      "index": 4,
+      "startMs": 9800,
+      "endMs": 11780,
+      "durationMs": 1980,
+      "text": "WATER có nghĩa là nước lọc."
+    },
+    {
+      "index": 5,
+      "startMs": 12350,
+      "endMs": 15500,
+      "durationMs": 3150,
+      "text": "Chúng ta uống WATER mỗi ngày để cơ thể khỏe mạnh."
+    },
+    {
+      "index": 6,
+      "startMs": 15900,
+      "endMs": 17650,
+      "durationMs": 1750,
+      "text": "Thứ hai là MILK."
+    },
+    {
+      "index": 7,
+      "startMs": 18050,
+      "endMs": 19900,
+      "durationMs": 1850,
+      "text": "MILK có nghĩa là sữa."
+    },
+    {
+      "index": 8,
+      "startMs": 20350,
+      "endMs": 23250,
+      "durationMs": 2900,
+      "text": "Một ly MILK vào buổi sáng giúp bạn có thêm năng lượng."
+    },
+    {
+      "index": 9,
+      "startMs": 23650,
+      "endMs": 25450,
+      "durationMs": 1800,
+      "text": "Và thứ ba là JUICE."
+    },
+    {
+      "index": 10,
+      "startMs": 25800,
+      "endMs": 27950,
+      "durationMs": 2150,
+      "text": "JUICE có nghĩa là nước ép trái cây."
+    },
+    {
+      "index": 11,
+      "startMs": 28550,
+      "endMs": 33800,
+      "durationMs": 5250,
+      "text": "Cùng đọc lại cả ba từ nhé: WATER, MILK, và JUICE!"
+    }
+  ]
+}

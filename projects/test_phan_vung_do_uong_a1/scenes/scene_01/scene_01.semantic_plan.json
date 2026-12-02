@@ -1,0 +1,88 @@
+{
+  "elements": [
+    {
+      "sources": ["C02"],
+      "label": "Tiêu đề chính DRINKS",
+      "role": "title",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C01"],
+      "label": "Tia nhấn cam bên trái tiêu đề",
+      "role": "accent",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C03"],
+      "label": "Tia nhấn cam bên phải tiêu đề",
+      "role": "accent",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C04", "C05", "C06"],
+      "label": "Phụ đề Đồ uống",
+      "role": "text",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C07"],
+      "label": "Khung viền bo góc lớn",
+      "role": "container",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C08", "C09", "C12"],
+      "label": "Hình minh họa cốc nước",
+      "role": "illustration",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C13"],
+      "label": "Từ tiếng Anh water",
+      "role": "text",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C16"],
+      "label": "Nghĩa tiếng Việt nước",
+      "role": "text",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C10"],
+      "label": "Hình minh họa hộp sữa",
+      "role": "illustration",
+      "cue_index": 6
+    },
+    {
+      "sources": ["C14"],
+      "label": "Từ tiếng Anh milk",
+      "role": "text",
+      "cue_index": 6
+    },
+    {
+      "sources": ["C17"],
+      "label": "Nghĩa tiếng Việt sữa",
+      "role": "text",
+      "cue_index": 7
+    },
+    {
+      "sources": ["C11"],
+      "label": "Hình minh họa ly nước ép",
+      "role": "illustration",
+      "cue_index": 9
+    },
+    {
+      "sources": ["C15"],
+      "label": "Từ tiếng Anh juice",
+      "role": "text",
+      "cue_index": 9
+    },
+    {
+      "sources": ["C18"],
+      "label": "Nghĩa tiếng Việt nước ép",
+      "role": "text",
+      "cue_index": 10
+    }
+  ]
+}

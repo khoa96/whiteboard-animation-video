@@ -1,0 +1,302 @@
+{
+  "sceneId": "scene_01",
+  "sceneDurationMs": 33870,
+  "storyboardContext": "STORYBOARD / SCENE SPECIFICATION (storyboard.md):\nSCENE 01 — Từ vựng Đồ uống (00:00–00:35.5)\n\n| Thứ tự vẽ | Câu # | Thành phần cần vẽ | Chữ hiển thị chính xác | Ghi chú kiểm định AMSS v3.0 |\n|---:|---:|---|---|---|\n| 1 | #1 | Tiêu đề chính | `DRINKS` | `role: \"title\"` |\n| 2 | #1 | Phụ đề tiếng Việt | `Đồ uống` | `role: \"text\"` (tách riêng khỏi `DRINKS`) |\n| 3 | #2 | Khung viền bo góc lớn | — | `role: \"container\"` (vẽ khung rỗng đầu tiên) |\n| 4 | #3 | Hình minh họa cốc nước | — | `role: \"illustration\"` |\n| 5 | #3 | Từ tiếng Anh | `water` | `role: \"text\"` (tách riêng khỏi `nước`) |\n| 6 | #4 | Nghĩa tiếng Việt | `nước` | `role: \"text\"` |\n| 7 | #5 | Hình minh họa hộp sữa | — | `role: \"illustration\"` |\n| 8 | #5 | Từ tiếng Anh | `milk` | `role: \"text\"` (tách riêng khỏi `sữa`) |\n| 9 | #6 | Nghĩa tiếng Việt | `sữa` | `role: \"text\"` |\n| 10 | #7 | Hình minh họa ly nước ép | — | `role: \"illustration\"` |\n| 11 | #7 | Từ tiếng Anh | `juice` | `role: \"text\"` (tách riêng khỏi `nước ép`) |\n| 12 | #8 | Nghĩa tiếng Việt + tia nhấn | `nước ép` | `role: \"text\"`, tia nhấn cam `role: \"accent\"` |\n\n\nBRIEF SCENE MATRIX ROW:\n| **SCENE 01** | ~35s | Học 3 từ vựng đồ uống trong khung | Tiêu đề `DRINKS` (`Đồ uống`), khung chữ nhật bo góc, 3 cột: cốc nước (`water` / `nước`), hộp sữa (`milk` / `sữa`), ly nước ép (`juice` / `nước ép`) |",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 180,
+      "endMs": 4150,
+      "durationMs": 3970,
+      "text": "Hôm nay chúng ta cùng học ba từ vựng về đồ uống quen thuộc: DRINKS!"
+    },
+    {
+      "index": 2,
+      "startMs": 4500,
+      "endMs": 6880,
+      "durationMs": 2380,
+      "text": "Hãy nhìn vào bảng tổng hợp đồ uống ngay sau đây nhé."
+    },
+    {
+      "index": 3,
+      "startMs": 7500,
+      "endMs": 9450,
+      "durationMs": 1950,
+      "text": "Đầu tiên là WATER."
+    },
+    {
+      "index": 4,
+      "startMs": 9800,
+      "endMs": 11780,
+      "durationMs": 1980,
+      "text": "WATER có nghĩa là nước lọc."
+    },
+    {
+      "index": 5,
+      "startMs": 12350,
+      "endMs": 15500,
+      "durationMs": 3150,
+      "text": "Chúng ta uống WATER mỗi ngày để cơ thể khỏe mạnh."
+    },
+    {
+      "index": 6,
+      "startMs": 15900,
+      "endMs": 17650,
+      "durationMs": 1750,
+      "text": "Thứ hai là MILK."
+    },
+    {
+      "index": 7,
+      "startMs": 18050,
+      "endMs": 19900,
+      "durationMs": 1850,
+      "text": "MILK có nghĩa là sữa."
+    },
+    {
+      "index": 8,
+      "startMs": 20350,
+      "endMs": 23250,
+      "durationMs": 2900,
+      "text": "Một ly MILK vào buổi sáng giúp bạn có thêm năng lượng."
+    },
+    {
+      "index": 9,
+      "startMs": 23650,
+      "endMs": 25450,
+      "durationMs": 1800,
+      "text": "Và thứ ba là JUICE."
+    },
+    {
+      "index": 10,
+      "startMs": 25800,
+      "endMs": 27950,
+      "durationMs": 2150,
+      "text": "JUICE có nghĩa là nước ép trái cây."
+    },
+    {
+      "index": 11,
+      "startMs": 28550,
+      "endMs": 33800,
+      "durationMs": 5250,
+      "text": "Cùng đọc lại cả ba từ nhé: WATER, MILK, và JUICE!"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 618,
+        "y": 37,
+        "width": 74,
+        "height": 129
+      },
+      "skeletonLengthPx": 213.3
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "title",
+      "colorClass": "black",
+      "region": {
+        "x": 721,
+        "y": 41,
+        "width": 462,
+        "height": 119
+      },
+      "skeletonLengthPx": 1492.7
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 1209,
+        "y": 37,
+        "width": 74,
+        "height": 128
+      },
+      "skeletonLengthPx": 194.1
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 821,
+        "y": 171,
+        "width": 93,
+        "height": 74
+      },
+      "skeletonLengthPx": 324.2
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 967,
+        "y": 171,
+        "width": 44,
+        "height": 30
+      },
+      "skeletonLengthPx": 63.7
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 925,
+        "y": 201,
+        "width": 152,
+        "height": 65
+      },
+      "skeletonLengthPx": 428.7
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "container",
+      "colorClass": "black",
+      "region": {
+        "x": 155,
+        "y": 286,
+        "width": 1591,
+        "height": 508
+      },
+      "skeletonLengthPx": 3178.0
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "circle",
+      "colorClass": "black",
+      "region": {
+        "x": 314,
+        "y": 338,
+        "width": 166,
+        "height": 219
+      },
+      "skeletonLengthPx": 954.3
+    },
+    {
+      "candidateId": "C09",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 326,
+        "y": 351,
+        "width": 42,
+        "height": 17
+      },
+      "skeletonLengthPx": 36.4
+    },
+    {
+      "candidateId": "C10",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 862,
+        "y": 322,
+        "width": 177,
+        "height": 235
+      },
+      "skeletonLengthPx": 1042.4
+    },
+    {
+      "candidateId": "C11",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1443,
+        "y": 306,
+        "width": 173,
+        "height": 251
+      },
+      "skeletonLengthPx": 491.0
+    },
+    {
+      "candidateId": "C12",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 330,
+        "y": 401,
+        "width": 134,
+        "height": 143
+      },
+      "skeletonLengthPx": 242.1
+    },
+    {
+      "candidateId": "C13",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 269,
+        "y": 584,
+        "width": 256,
+        "height": 82
+      },
+      "skeletonLengthPx": 720.7
+    },
+    {
+      "candidateId": "C14",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 863,
+        "y": 578,
+        "width": 177,
+        "height": 88
+      },
+      "skeletonLengthPx": 499.3
+    },
+    {
+      "candidateId": "C15",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 1404,
+        "y": 584,
+        "width": 218,
+        "height": 105
+      },
+      "skeletonLengthPx": 615.2
+    },
+    {
+      "candidateId": "C16",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 322,
+        "y": 687,
+        "width": 151,
+        "height": 67
+      },
+      "skeletonLengthPx": 430.2
+    },
+    {
+      "candidateId": "C17",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 895,
+        "y": 688,
+        "width": 109,
+        "height": 66
+      },
+      "skeletonLengthPx": 350.8
+    },
+    {
+      "candidateId": "C18",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 1394,
+        "y": 689,
+        "width": 241,
+        "height": 85
+      },
+      "skeletonLengthPx": 706.2
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "sceneId": "scene_05",
+  "sceneDurationMs": 44210,
+  "storyboardContext": "STORYBOARD / SCENE SPECIFICATION (storyboard.md):\nSCENE 05 — Retrieval, sentence pattern and recap (02:10–03:00)\n\n**Learning purpose:** Retrieve a family word from an image and use it in a basic sentence.\n\n| Draw order | Approx. timing | SRT cue(s) | Element to draw / reveal | Exact visible text | Animation / synchronization note |\n|---:|---|---:|---|---|---|\n| 1 | 02:10.7–02:17 | 20 | Scene title and portrait of an adult woman | `WHO IS SHE?` | The portrait should be unambiguously the same mother character used in SCENE 02. |\n| 2 | 02:17–02:20 | 21 | Two answer choices | `mother` / `sister` | Both options appear together; hold for the full 3-second thinking pause. |\n| 3 | 02:20–02:25 | 22 | Correct-answer mark around `mother` | `mother` | Reveal the green/teal check only after the pause. Do not cross or touch the letters. |\n| 4 | 02:25–02:34 | 23 | Sentence pattern | `This is my + family word.` | Reveal as a single clear pattern line; T3 role. |\n| 5 | 02:34–02:42 | 24 | Father portrait or small isolated family icon | `This is my father.` | Reveal the example sentence after the pattern. |\n| 6 | 02:42–02:50 | 25 | Grandmother portrait or small isolated family icon | `This is my grandmother.` | Reveal the second example sentence after the first. |\n| 7 | 02:50–03:00 | 26 | Compact recap row / organized vocabulary map | `father · mother · parents · brother · sister · grandfather · grandmother · grandparents` | Reveal in two balanced rows if necessary. Ensure legibility; keep all text above Y=860. |\n\n**Text inventory:** `WHO IS SHE?` (T0 or T7a depending on layout; use T7a if treated as a question prompt); `mother`, `sister` (T7b); `This is my + family word.` (T3); example sentences (T4); recap words (T2 or T6 only if used as small labels). Use the same hand-lettering style throughout.\n\n## Timing and quality-control checks\n\n- Total runtime: **00:03:00**.\n- Every English headword is spoken while its text is being revealed.\n- Parents and grandparents are not introduced as group words until both component people have appeared.\n- The final quiz includes a true 3-second response pause from 00:02:17 to 00:02:20.\n- The sentence pattern appears before its examples.\n- No new vocabulary appears in the visuals unless listed in the brief and prompt.\n- Every scene must pass the supplied style guide's Acceptance Gates A–H, including the exact-text check and handwriting consistency check.\n\nBRIEF SCENE MATRIX ROW:\n| SCENE 05 | 02:10–03:00 | 50s | Retrieval, sentence pattern and recap | `Who is she?`; options `mother` / `sister`; answer `mother`; pattern `This is my + family word.`; examples `This is my father.` and `This is my grandmother.`; recap of all eight words | 3-second recall pause; model the pattern; quick recap and encouraging close |",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 120,
+      "endMs": 1350,
+      "durationMs": 1230,
+      "text": "Bây giờ thử nhớ lại nhé."
+    },
+    {
+      "index": 2,
+      "startMs": 1450,
+      "endMs": 5050,
+      "durationMs": 3600,
+      "text": "Nhìn hình và trả lời câu hỏi: WHO IS SHE?"
+    },
+    {
+      "index": 3,
+      "startMs": 5150,
+      "endMs": 7050,
+      "durationMs": 1900,
+      "text": "Bạn có ba giây để nghĩ."
+    },
+    {
+      "index": 4,
+      "startMs": 7200,
+      "endMs": 9300,
+      "durationMs": 2100,
+      "text": "Một... hai..."
+    },
+    {
+      "index": 5,
+      "startMs": 9400,
+      "endMs": 13050,
+      "durationMs": 3650,
+      "text": "ba... Đáp án là MOTHER."
+    },
+    {
+      "index": 6,
+      "startMs": 13200,
+      "endMs": 15350,
+      "durationMs": 2150,
+      "text": "Rất tốt! Cô ấy là mẹ."
+    },
+    {
+      "index": 7,
+      "startMs": 15500,
+      "endMs": 22200,
+      "durationMs": 6700,
+      "text": "Khi muốn giới thiệu một người, bạn có thể nói: THIS IS MY, nghĩa là đây là..."
+    },
+    {
+      "index": 8,
+      "startMs": 22350,
+      "endMs": 24350,
+      "durationMs": 2000,
+      "text": "THIS IS MY FATHER."
+    },
+    {
+      "index": 9,
+      "startMs": 24400,
+      "endMs": 26400,
+      "durationMs": 2000,
+      "text": "Đây là bố của tôi."
+    },
+    {
+      "index": 10,
+      "startMs": 26500,
+      "endMs": 28900,
+      "durationMs": 2400,
+      "text": "THIS IS MY GRANDMOTHER."
+    },
+    {
+      "index": 11,
+      "startMs": 29000,
+      "endMs": 30850,
+      "durationMs": 1850,
+      "text": "Đây là bà của tôi."
+    },
+    {
+      "index": 12,
+      "startMs": 31000,
+      "endMs": 43100,
+      "durationMs": 12100,
+      "text": "Cùng ôn lại nhé: FATHER, MOTHER, PARENTS, BROTHER, SISTER, GRANDFATHER, GRANDMOTHER và GRANDPARENTS."
+    },
+    {
+      "index": 13,
+      "startMs": 43250,
+      "endMs": 44650,
+      "durationMs": 1400,
+      "text": "Hẹn gặp lại!"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 989,
+        "y": 37,
+        "width": 193,
+        "height": 242
+      },
+      "skeletonLengthPx": 961.9
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "title",
+      "colorClass": "blue",
+      "region": {
+        "x": 324,
+        "y": 109,
+        "width": 575,
+        "height": 90
+      },
+      "skeletonLengthPx": 1481.2
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "checkmark",
+      "colorClass": "teal",
+      "region": {
+        "x": 415,
+        "y": 290,
+        "width": 85,
+        "height": 88
+      },
+      "skeletonLengthPx": 149.5
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 519,
+        "y": 292,
+        "width": 267,
+        "height": 79
+      },
+      "skeletonLengthPx": 770.5
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 994,
+        "y": 294,
+        "width": 217,
+        "height": 77
+      },
+      "skeletonLengthPx": 622.6
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 319,
+        "y": 440,
+        "width": 895,
+        "height": 106
+      },
+      "skeletonLengthPx": 2181.5
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "underline",
+      "colorClass": "orange",
+      "region": {
+        "x": 769,
+        "y": 520,
+        "width": 448,
+        "height": 30
+      },
+      "skeletonLengthPx": 486.6
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 319,
+        "y": 585,
+        "width": 633,
+        "height": 107
+      },
+      "skeletonLengthPx": 1694.3
+    },
+    {
+      "candidateId": "C09",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 995,
+        "y": 551,
+        "width": 127,
+        "height": 158
+      },
+      "skeletonLengthPx": 462.3
+    },
+    {
+      "candidateId": "C10",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1225,
+        "y": 664,
+        "width": 133,
+        "height": 200
+      },
+      "skeletonLengthPx": 663.3
+    },
+    {
+      "candidateId": "C11",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 319,
+        "y": 722,
+        "width": 868,
+        "height": 109
+      },
+      "skeletonLengthPx": 2365.5
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "sceneId": "scene_03",
+  "sceneDurationMs": 21360,
+  "storyboardContext": "STORYBOARD / SCENE SPECIFICATION (storyboard.md):\nSCENE 03 — Brother and sister (01:05–01:35)\n\n**Learning purpose:** Distinguish a male sibling from a female sibling.\n\n| Draw order | Approx. timing | SRT cue(s) | Element to draw / reveal | Exact visible text | Animation / synchronization note |\n|---:|---|---:|---|---|---|\n| 1 | 01:05.7–01:09 | 11 | Scene title | `BROTHER & SISTER` | Keep the title within one line if readable; otherwise split into two balanced lines. |\n| 2 | 01:09–01:14.5 | 11 | Boy child illustration, one cohesive figure | `brother` / `anh/em trai` | Reveal with the first pronunciation of BROTHER. |\n| 3 | 01:14.5–01:23 | 12 | Girl child illustration, one cohesive figure | `sister` / `chị/em gái` | Reveal with the first pronunciation of SISTER. |\n| 4 | 01:23–01:35 | 13 | Side-by-side comparison emphasis | No new text | Use a simple visual contrast; do not introduce new vocabulary or extra decorative captions. |\n\n**Text inventory:** `BROTHER & SISTER` (T0); `brother`, `sister` (T2); `anh/em trai`, `chị/em gái` (T5).\n\n\nBRIEF SCENE MATRIX ROW:\n| SCENE 03 | 01:05–01:35 | 30s | Teach siblings | `brother` — anh/em trai; `sister` — chị/em gái; two child illustrations | Contrast a boy sibling and a girl sibling; repeat both words |",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 240,
+      "endMs": 2050,
+      "durationMs": 1810,
+      "text": "Bây giờ là anh chị em."
+    },
+    {
+      "index": 2,
+      "startMs": 2720,
+      "endMs": 5150,
+      "durationMs": 2430,
+      "text": "BROTHER là anh hoặc em trai."
+    },
+    {
+      "index": 3,
+      "startMs": 5820,
+      "endMs": 10460,
+      "durationMs": 4640,
+      "text": "BROTHER. Còn SISTER là chị hoặc em gái."
+    },
+    {
+      "index": 4,
+      "startMs": 11000,
+      "endMs": 14280,
+      "durationMs": 3280,
+      "text": "SISTER. Hãy nhìn hình để ghi nhớ hai từ này."
+    },
+    {
+      "index": 5,
+      "startMs": 14860,
+      "endMs": 19300,
+      "durationMs": 4440,
+      "text": "BROTHER là anh em trai; SISTER là chị em gái."
+    },
+    {
+      "index": 6,
+      "startMs": 19860,
+      "endMs": 21360,
+      "durationMs": 1500,
+      "text": "Bạn thử đọc cả hai từ nhé!"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "title",
+      "colorClass": "black",
+      "region": {
+        "x": 395,
+        "y": 37,
+        "width": 976,
+        "height": 105
+      },
+      "skeletonLengthPx": 3219.0
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 410,
+        "y": 183,
+        "width": 257,
+        "height": 429
+      },
+      "skeletonLengthPx": 1154.5
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1134,
+        "y": 195,
+        "width": 278,
+        "height": 417
+      },
+      "skeletonLengthPx": 1356.3
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 852,
+        "y": 432,
+        "width": 51,
+        "height": 39
+      },
+      "skeletonLengthPx": 63.6
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 366,
+        "y": 625,
+        "width": 329,
+        "height": 95
+      },
+      "skeletonLengthPx": 1044.6
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 1148,
+        "y": 625,
+        "width": 251,
+        "height": 95
+      },
+      "skeletonLengthPx": 758.0
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 307,
+        "y": 732,
+        "width": 436,
+        "height": 105
+      },
+      "skeletonLengthPx": 1679.0
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 1078,
+        "y": 729,
+        "width": 386,
+        "height": 136
+      },
+      "skeletonLengthPx": 1494.3
+    }
+  ]
+}

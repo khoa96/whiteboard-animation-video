@@ -983,20 +983,88 @@ def _orient_stroke_natural(pts: list[tuple[float, float]]) -> list[tuple[float, 
     return pts
 
 
-def order_smart_strokes(strokes: list[list[tuple[float, float]]], direction: str = "left_to_right") -> list[list[tuple[float, float]]]:
-    """
-    Thuật toán sắp xếp nét thông minh toàn diện (Universal Semantic Component Flow):
-      1. Phân thành các dòng/băng ngang từ trên xuống dưới.
-      2. Trong từng dòng, gom nét thành từng THỰC THỂ ĐỘC LẬP (Semantic Components):
-         - Mỗi chữ cái đơn lẻ là 1 Component.
-         - Mỗi biểu tượng/doodle là 1 Component.
-      3. Sắp xếp các Component nghiêm ngặt từ trái sang phải theo luồng vẽ tự nhiên.
-      4. KHÓA DỨT ĐIỂM (Component Completion Lock): Vẽ xong 100% tất cả các nét của
-         Component hiện tại mới được nhấc bút chuyển sang Component tiếp theo!
-         Tuyệt đối không bao giờ nhảy nét dở dang giữa các chữ cái.
+def _order_checkmark_strokes(strokes: list[list[tuple[float, float]]]) -> list[list[tuple[float, float]]]:
+    """Định hướng đi bút tự nhiên cho dấu tích đáp án đúng (✓):
+    Bắt đầu từ mỏm cánh trái -> đi xuống đỉnh nhọn đáy -> vút liên tục lên đỉnh cánh phải (từ trái sang phải).
+    Tuyệt đối không đảo ngược cánh phải từ trên xuống dưới!
     """
     if not strokes:
         return []
+    # Gom và nối chuỗi theo hướng tăng dần trục X (mỏm trái -> đáy -> đỉnh phải)
+    oriented_pieces: list[list[tuple[float, float]]] = []
+    for s in strokes:
+        if len(s) < 2:
+            oriented_pieces.append(s)
+            continue
+        # Với dấu tích ✓, cả nét xuống ngắn bên trái lẫn nét vút dài bên phải đều đi từ TRÁI sang PHẢI (x1 >= x0)
+        if s[-1][0] < s[0][0]:
+            oriented_pieces.append(list(reversed(s)))
+        else:
+            oriented_pieces.append(list(s))
+
+    oriented_pieces.sort(key=lambda s: min(p[0] for p in s))
+    if len(oriented_pieces) <= 1:
+        return oriented_pieces
+
+    # Nối mượt các nhánh chạm nhau tại đỉnh nhọn đáy thành 1 quỹ đạo liên tục nếu khoảng cách đầu-cuối <= 10px
+    merged: list[list[tuple[float, float]]] = [oriented_pieces[0]]
+    for nxt in oriented_pieces[1:]:
+        prev_end = merged[-1][-1]
+        d_head = math.hypot(nxt[0][0] - prev_end[0], nxt[0][1] - prev_end[1])
+        d_tail = math.hypot(nxt[-1][0] - prev_end[0], nxt[-1][1] - prev_end[1])
+        if d_tail < d_head and d_tail <= 10.0:
+            nxt = list(reversed(nxt))
+            d_head = d_tail
+        if d_head <= 10.0:
+            merged[-1].extend(nxt[1:])
+        else:
+            merged.append(nxt)
+    return merged
+
+
+def _order_underline_strokes(strokes: list[list[tuple[float, float]]]) -> list[list[tuple[float, float]]]:
+    """Định hướng đi bút tự nhiên cho dấu gạch chân nhấn mạnh (Underline):
+    Lướt mượt mà nghiêm ngặt từ trái sang phải theo đúng đường nét thật trên bảng.
+    """
+    out: list[list[tuple[float, float]]] = []
+    for s in strokes:
+        if not s:
+            continue
+        if len(s) >= 2 and s[-1][0] < s[0][0]:
+            out.append(list(reversed(s)))
+        else:
+            out.append(list(s))
+    out.sort(key=lambda s: (min(p[0] for p in s), min(p[1] for p in s)))
+    return out
+
+
+def order_smart_strokes(
+    strokes: list[list[tuple[float, float]]],
+    direction: str = "left_to_right",
+    elem_type: str = "text",
+) -> list[list[tuple[float, float]]]:
+    """
+    Thuật toán sắp xếp nét thông minh v3.0 (Core-Body Line Segmentation & Diacritic Lock):
+      1. Xử lý chuyên biệt cho ký hiệu nhấn mạnh:
+         - `checkmark` (✓): Đi liền mạch từ mỏm trái -> đáy nhọn -> vút lên đỉnh phải.
+         - `underline`: Đi mượt từ trái sang phải theo đúng nét gạch chân thật.
+      2. Tách biệt Nét Thân Chính (Core Body Strokes) và Nét Dấu Phụ (Vietnamese Diacritics / Dots):
+         - Phân dòng CHỈ dựa trên độ chồng lấn trục Y của Nét Thân Chính (dùng trung vị `median`,
+           TUYỆT ĐỐI KHÔNG dùng `l_max_y + 16` toàn cục để triệt tiêu hoàn toàn hiệu ứng bắc cầu dây chuyền
+           làm chữ dòng trên "father" nhảy xuống chữ dòng dưới "bố"!).
+         - Gắn ngược từng dấu tiếng Việt (^, ´, `, ?, ~, ., móc) về đúng chữ cái có khoảng cách 2D gần nhất.
+      3. Khóa Hoàn Tất Ký Tự & Khóa Hoàn Tất Dòng:
+         - Viết xong 100% từng chữ cái (thân chữ -> nét ngang -> dấu tiếng Việt) mới sang chữ kế tiếp.
+         - Viết xong 100% dòng trên từ trái sang phải mới xuống dòng dưới (kể cả khi người dùng gộp tay 2 dòng!).
+    """
+    if not strokes:
+        return []
+
+    etype = (elem_type or "text").lower()
+    if etype in ("checkmark", "answer_reveal"):
+        return _order_checkmark_strokes(strokes)
+    if etype == "underline":
+        return _order_underline_strokes(strokes)
 
     stroke_metas = []
     for s in strokes:
@@ -1004,97 +1072,179 @@ def order_smart_strokes(strokes: list[list[tuple[float, float]]], direction: str
             continue
         xs = [p[0] for p in s]
         ys = [p[1] for p in s]
+        min_x, max_x = min(xs), max(xs)
+        min_y, max_y = min(ys), max(ys)
         stroke_metas.append({
             "stroke": s,
-            "min_x": min(xs),
-            "max_x": max(xs),
-            "min_y": min(ys),
-            "max_y": max(ys),
-            "center_x": (min(xs) + max(xs)) / 2.0,
-            "center_y": (min(ys) + max(ys)) / 2.0,
-            "width": max(xs) - min(xs),
-            "height": max(ys) - min(ys),
+            "min_x": min_x,
+            "max_x": max_x,
+            "min_y": min_y,
+            "max_y": max_y,
+            "center_x": (min_x + max_x) / 2.0,
+            "center_y": (min_y + max_y) / 2.0,
+            "width": max_x - min_x,
+            "height": max_y - min_y,
         })
 
     if not stroke_metas:
         return []
 
-    # 1. Phân dòng theo trục Y
-    stroke_metas.sort(key=lambda m: (m["min_y"], m["min_x"]))
-    lines: list[list[dict]] = []
+    # 1. Phân tách Nét Thân Chính (Core Strokes) và Nét Dấu Nhỏ (Diacritics / Dots / Crossbars ngắn)
+    heights_significant = [m["height"] for m in stroke_metas if m["height"] >= 10.0 or m["width"] >= 14.0]
+    ref_h = float(np.percentile(heights_significant, 70)) if heights_significant else 36.0
+
+    core_strokes: list[dict] = []
+    aux_strokes: list[dict] = []
     for m in stroke_metas:
-        assigned = False
-        for line in lines:
-            l_min_y = min(item["min_y"] for item in line)
-            l_max_y = max(item["max_y"] for item in line)
-            # Hai nét thuộc cùng dòng nếu giao khoảng Y hoặc cách nhau <= 16px
-            if not (m["min_y"] > l_max_y + 16 or m["max_y"] < l_min_y - 16):
+        is_small_aux = (
+            m["height"] < max(14.0, ref_h * 0.44)
+            and m["width"] < max(36.0, ref_h * 0.90)
+        )
+        if is_small_aux:
+            aux_strokes.append(m)
+        else:
+            core_strokes.append(m)
+
+    if not core_strokes:
+        core_strokes = aux_strokes
+        aux_strokes = []
+
+    # 2. Phân dòng dựa trên ĐỘ CHỒNG LẤN LÕI TRUNG VỊ (Median Core-Band Clustering - Không bắc cầu!)
+    core_strokes.sort(key=lambda m: (m["center_y"], m["min_x"]))
+    lines_core: list[list[dict]] = []
+    for m in core_strokes:
+        assigned_line = False
+        for line in lines_core:
+            med_y0 = float(np.median([it["min_y"] for it in line]))
+            med_y1 = float(np.median([it["max_y"] for it in line]))
+            med_cy = (med_y0 + med_y1) / 2.0
+            med_h = max(14.0, med_y1 - med_y0)
+
+            ov_y = min(med_y1, m["max_y"]) - max(med_y0, m["min_y"])
+            min_h_pair = max(8.0, min(med_h, m["height"]))
+            if ov_y >= 0.28 * min_h_pair or abs(m["center_y"] - med_cy) <= 0.35 * med_h:
                 line.append(m)
-                assigned = True
+                assigned_line = True
                 break
-        if not assigned:
-            lines.append([m])
+        if not assigned_line:
+            lines_core.append([m])
 
-    lines.sort(key=lambda l: min(item["min_y"] for item in l))
+    lines_core.sort(key=lambda l: float(np.median([it["center_y"] for it in l])))
 
+    # 3. Neo từng nét dấu phụ (dấu tiếng Việt, thanh ngang ngắn, dấu chấm) về đúng dòng có thân chữ gần nhất
+    lines_all: list[list[dict]] = [list(l) for l in lines_core]
+    for aux in aux_strokes:
+        best_li = 0
+        best_dist = float("inf")
+        for li, core_l in enumerate(lines_core):
+            for cm in core_l:
+                dx = max(0.0, aux["min_x"] - cm["max_x"], cm["min_x"] - aux["max_x"])
+                dy = max(0.0, aux["min_y"] - cm["max_y"], cm["min_y"] - aux["max_y"])
+                # Trọng số ngang cao hơn dọc để dấu trên chữ "ố" luôn gắn vào chữ "o" cùng cột X!
+                d = dx * 2.6 + dy
+                if d < best_dist:
+                    best_dist = d
+                    best_li = li
+        lines_all[best_li].append(aux)
+
+    # 4. Trong từng dòng: gom cụm theo từng Ký Tự / Thực Thể và viết dứt điểm từ Trái sang Phải
     final_strokes: list[list[tuple[float, float]]] = []
-    for line in lines:
-        line.sort(key=lambda m: (m["min_x"], m["min_y"]))
+    for li, line in enumerate(lines_all):
+        core_in_line = lines_core[li]
+        line_med_h = float(np.median([it["height"] for it in core_in_line])) if core_in_line else 36.0
+        max_char_w = max(65.0, line_med_h * 1.45)
 
-        # 2. Gom cụm các nét thành từng thực thể / con chữ độc lập (Spatial Component Clustering)
-        components: list[list[dict]] = []
-        for m in line:
-            assigned = False
+        # Khởi tạo các cụm ký tự từ thân chữ chính trước
+        core_sorted = sorted(core_in_line, key=lambda m: (m["min_x"], m["min_y"]))
+        components: list[dict] = []
+        for cm in core_sorted:
+            placed = False
             for comp in components:
-                c_min_x = min(item["min_x"] for item in comp)
-                c_max_x = max(item["max_x"] for item in comp)
-                c_min_y = min(item["min_y"] for item in comp)
-                c_max_y = max(item["max_y"] for item in comp)
+                dx = max(0.0, cm["min_x"] - comp["core_max_x"], comp["core_min_x"] - cm["max_x"])
+                dy = max(0.0, cm["min_y"] - comp["core_max_y"], comp["core_min_y"] - cm["max_y"])
+                new_w = max(comp["core_max_x"], cm["max_x"]) - min(comp["core_min_x"], cm["min_x"])
+                is_char_scale = max(comp["core_max_y"], cm["max_y"]) - min(comp["core_min_y"], cm["min_y"]) <= 115.0
+                if dx <= 7.0 and dy <= 8.0 and (not is_char_scale or new_w <= max_char_w):
+                    comp["items"].append(cm)
+                    comp["core_min_x"] = min(comp["core_min_x"], cm["min_x"])
+                    comp["core_max_x"] = max(comp["core_max_x"], cm["max_x"])
+                    comp["core_min_y"] = min(comp["core_min_y"], cm["min_y"])
+                    comp["core_max_y"] = max(comp["core_max_y"], cm["max_y"])
+                    placed = True
+                    break
+            if not placed:
+                components.append({
+                    "items": [cm],
+                    "core_min_x": cm["min_x"],
+                    "core_max_x": cm["max_x"],
+                    "core_min_y": cm["min_y"],
+                    "core_max_y": cm["max_y"],
+                })
 
-                dx = max(0, m["min_x"] - c_max_x, c_min_x - m["max_x"])
-                dy = max(0, m["min_y"] - c_max_y, c_min_y - m["max_y"])
-                new_w = max(c_max_x, m["max_x"]) - min(c_min_x, m["min_x"])
-                new_h = max(c_max_y, m["max_y"]) - min(c_min_y, m["min_y"])
+        # Gắn các nét phụ (dấu tiếng Việt / dấu chấm) trong dòng vào đúng cụm ký tự gần nhất
+        aux_in_line = [m for m in line if m not in core_in_line]
+        for aux in aux_in_line:
+            if not components:
+                components.append({
+                    "items": [aux],
+                    "core_min_x": aux["min_x"],
+                    "core_max_x": aux["max_x"],
+                    "core_min_y": aux["min_y"],
+                    "core_max_y": aux["max_y"],
+                })
+                continue
+            best_c = min(
+                components,
+                key=lambda comp: (
+                    max(0.0, aux["min_x"] - comp["core_max_x"], comp["core_min_x"] - aux["max_x"]) * 2.6
+                    + max(0.0, aux["min_y"] - comp["core_max_y"], comp["core_min_y"] - aux["max_y"])
+                ),
+            )
+            min_dx = max(0.0, aux["min_x"] - best_c["core_max_x"], best_c["core_min_x"] - aux["max_x"])
+            if min_dx <= 22.0:
+                best_c["items"].append(aux)
+            else:
+                # Dấu chấm câu đứng độc lập (., ?, !) -> thành 1 cụm ký tự riêng đúng vị trí X của nó
+                components.append({
+                    "items": [aux],
+                    "core_min_x": aux["min_x"],
+                    "core_max_x": aux["max_x"],
+                    "core_min_y": aux["min_y"],
+                    "core_max_y": aux["max_y"],
+                })
 
-                # Với các con chữ (chiều cao <= 80px), không gộp nếu làm độ rộng cụm vượt quá 65px
-                is_char_scale = (new_h <= 80)
-                if dx <= 8 and dy <= 8:
-                    if is_char_scale and new_w > 65:
-                        pass  # Hai con chữ đứng sát nhau -> giữ tách biệt, không gộp chùm
-                    else:
-                        comp.append(m)
-                        assigned = True
-                        break
-            if not assigned:
-                components.append([m])
+        # Sắp xếp nghiêm ngặt theo tọa độ X của thân chữ chính (dấu mũ rộng không làm lệch thứ tự chữ!)
+        reverse_x = (direction == "right_to_left")
+        components.sort(key=lambda c: c["core_min_x"], reverse=reverse_x)
 
-        # Sắp xếp các Component nghiêm ngặt từ trái sang phải
-        components.sort(key=lambda c: min(item["min_x"] for item in c))
-
-        # 3. Đi nét dứt điểm từng Component trước khi nhấc bút sang Component kế tiếp
         for comp in components:
-            c_min_y = min(m["min_y"] for m in comp)
-            c_max_y = max(m["max_y"] for m in comp)
-            c_h = c_max_y - c_min_y
+            items = comp["items"]
+            c_min_y = comp["core_min_y"]
+            c_max_y = comp["core_max_y"]
+            c_h = max(1.0, c_max_y - c_min_y)
 
-            def stroke_role(m):
-                # 0: Thanh ngang đỉnh (Top bar - chữ T): vẽ trước
+            def stroke_role(m: dict) -> tuple[int, float, float]:
+                # 0: Thanh ngang đỉnh chữ T in hoa
                 is_top_bar = (c_h >= 20 and m["min_y"] <= c_min_y + 5 and m["height"] <= 10 and m["width"] >= 12)
                 if is_top_bar:
                     return (0, m["min_x"], m["min_y"])
-                # 3: Dấu tiếng Việt (^, ~, ', `, ?, ., móc, râu): vẽ sau thân chữ
-                is_viet_accent = (c_h >= 20 and m["height"] < c_h * 0.40 and (m["max_y"] < c_min_y + c_h * 0.35 or m["min_y"] > c_min_y + c_h * 0.80))
+                # 3: Dấu tiếng Việt (^, ~, ´, `, ?, ., móc) nằm phía trên thân chữ hoặc dưới đáy chữ
+                is_viet_accent = (
+                    c_h >= 18
+                    and m["height"] < max(16.0, c_h * 0.48)
+                    and (m["max_y"] <= c_min_y + c_h * 0.25 or m["min_y"] >= c_max_y - c_h * 0.15)
+                )
                 if is_viet_accent:
-                    return (3, m["min_x"], m["min_y"])
-                # 2: Thanh ngang giữa (Crossbar - chữ H, A, E, F): vẽ sau thân chính
-                is_crossbar = (c_h >= 20 and m["height"] <= 8 and m["width"] >= 8 and m["min_y"] > c_min_y + 5)
+                    # Nếu có cả dấu mũ ^ và dấu sắc ´ trên chữ "ố", mũ ^ nằm thấp hơn (max_y lớn hơn) viết trước, dấu sắc ´ viết sau!
+                    return (3, -m["max_y"] if m["max_y"] <= c_min_y + c_h * 0.25 else m["min_y"], m["min_x"])
+                # 2: Thanh ngang giữa (H, A, E, F)
+                is_crossbar = (c_h >= 20 and m["height"] <= 9 and m["width"] >= 8 and m["min_y"] > c_min_y + 5)
                 if is_crossbar:
                     return (2, m["min_x"], m["min_y"])
-                # 1: Thân chữ chính hoặc nét vẽ doodle: từ trái qua phải, từ trên xuống dưới
+                # 1: Thân chữ chính
                 return (1, m["min_x"], m["min_y"])
 
-            sorted_comp = sorted(comp, key=stroke_role)
-            for m in sorted_comp:
+            for m in sorted(items, key=stroke_role):
                 final_strokes.append(_orient_stroke_natural(m["stroke"]))
 
     return final_strokes

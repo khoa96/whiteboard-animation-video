@@ -64,16 +64,23 @@ Mọi lệnh Python liên quan đến xử lý ảnh/video chạy qua môi trư�
   - `input.srt`: Phụ đề chuẩn mili-giây của cảnh.
   - `timing_cues.json`: Mốc `startMs`, `endMs`, `durationMs` điều khiển thời gian vẽ từng phần tử.
 
-### Pha 3: Phân vùng Vi mô & Đồng bộ Nhịp vẽ (`universal_ai_segmenter.py`)
+### Pha 3: Phân vùng Vi mô AMSS v3.0 — Zero API Key & Đồng bộ Nhịp vẽ (`universal_ai_segmenter.py`)
 ```bash
-.venv/bin/python scripts/universal_ai_segmenter.py projects/<ten_du_an>
+# Bước 3.1: Tách ứng viên nguyên tử bằng OpenCV (Set-of-Marks, $0 API)
+.venv/bin/python scripts/universal_ai_segmenter.py projects/<ten_du_an> --mode prepare-som --force
+
+# Bước 3.2: Khởi chạy Subagents song song (invoke_subagent) cho tất cả các cảnh cùng lúc để tạo scene_XX.semantic_plan.json
+
+# Bước 3.3: Biên dịch & Chạy Cổng Hậu Kiểm 13 Tiêu Chí Vòng 2
+.venv/bin/python scripts/universal_ai_segmenter.py projects/<ten_du_an> --mode compile-plan --force
 ```
-- Kết hợp Gemini Vision + ngữ cảnh từ `storyboard.md` & `brief.md` + `timing_cues.json` + OpenCV Connected Components để tạo `scene_XX.annotation.json` và ảnh bản đồ vùng `scene_XX_regions.png`.
-- **Quy tắc bất biến khi kiểm tra / tinh chỉnh `annotation.json`:**
-  1. **Mở xem trực tiếp ảnh `scene_XX.png` và `scene_XX_regions.png`** để xác nhận không có vùng nào cắt đứt chữ hay bỏ sót nét mực.
-  2. **Không bao giờ gộp cả bảng/thẻ nhiều dòng thành 1 hộp lớn duy nhất:** Khung viền ngoài phải gán `elementType: "container"` vẽ ở câu giới thiệu đầu thẻ; từng dòng nội dung/ví dụ bên trong tách thành các phần tử độc lập theo đúng câu thoại nhắc tới.
-  3. **Tách biệt Câu hỏi và Đáp án:** Ở cảnh bài tập tương tác có nhịp `[PAUSE]`, phần đề bài (`question_prompt`) vẽ trước khi nghỉ; dấu tick `✓`, chữ điền vào chỗ trống hoặc khoanh đáp án (`answer_reveal`) **chỉ được bắt đầu vẽ tại cue công bố đáp án sau khi hết thời gian nghỉ**.
-  4. **Chỉnh sửa trực quan (nếu cần):** Chạy `.venv/bin/python scripts/preview_server.py --dir projects/<ten_du_an>/scenes/scene_01` để mở `assets/preview.html`, hoặc sau khi sửa JSON thì xuất lại ảnh kiểm tra bằng `scripts/render_annotation_preview.py`.
+*(Trên Windows thay `.venv/bin/python` bằng `.\.venv\Scripts\python.exe`; nếu chạy CLI độc lập ngoài Agent chỉ cần gõ `<VENV_PY> scripts/universal_ai_segmenter.py projects/<ten_du_an> --force`).*
+- Kết hợp **Micro-CV Engine (`micro_cv_segmenter.py`)** + **Antigravity Parallel Multimodal Subagents (0 API Key)** + **Cổng Kiểm Định 13 Tiêu Chí (`annotation_validator.py`)** để tạo `scene_XX.annotation.json`, `scene_XX.qa_report.json` và `scene_XX_regions.png`.
+- **Quy tắc bất biến (13 Tiêu chí `G1–G4`, `S1–S4`, `P1–P2`, `T1–T3`):**
+  1. **Đơn dòng văn bản & tách song ngữ (`S1`):** Mỗi dòng chữ là 1 vùng riêng (ví dụ `father` riêng, `bố` riêng), tuyệt đối không gộp nhiều dòng khi chạy tự động (tôn trọng gộp tay khi có `manualLocked: true` từ `/chinh-vung`).
+  2. **Tách độc lập 100% ký hiệu nhấn mạnh (`S4`):** Mọi dấu gạch chân từ khóa (`underline`, cả khác màu lẫn cùng màu chữ), dấu tích đáp án (`checkmark` ✓), vòng khoanh tròn (`circle`), ngoặc/mũi tên nối (`connector`/`arrow`) và tia nhấn (`accent`) bắt buộc tách thành đối tượng độc lập.
+  3. **Không gộp bảng nhiều dòng & Khóa đáp án sau `[PAUSE]` (`T1`, `T2`):** Khung viền ngoài gán `container` vẽ đầu; dấu tích `✓` / đáp án chỉ bắt đầu vẽ tại cue công bố đáp án sau khi hết thời gian nghỉ.
+  4. **Chỉnh sửa trực quan (nếu cần):** Dùng `/chinh-vung` (`scripts/preview_server.py`) để mở `assets/preview.html`.
 
 ### Pha 4: Kết xuất Hoạt hoạ Bảng trắng, Lồng tiếng & Dập Phụ đề
 ```bash

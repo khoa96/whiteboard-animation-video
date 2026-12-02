@@ -68,7 +68,7 @@ def generate_voiceover_for_scene(
     else:
         cmd.append("--single-request")
 
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, shell=(sys.platform == "win32"))
     if res.returncode != 0:
         err_msg = (res.stderr or res.stdout)[-500:]
         print(f"  ❌ Lỗi sinh voiceover cho {scene_dir.name}:\n{err_msg}")

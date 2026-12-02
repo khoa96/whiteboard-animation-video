@@ -1,0 +1,209 @@
+{
+  "sceneId": "scene_04",
+  "sceneDurationMs": 24870,
+  "storyboardContext": "STORYBOARD / SCENE SPECIFICATION (storyboard.md):\nSCENE 04 — Grandfather, grandmother, grandparents (01:35–02:10)\n\n**Learning purpose:** Name each grandparent and understand the collective word.\n\n| Draw order | Approx. timing | SRT cue(s) | Element to draw / reveal | Exact visible text | Animation / synchronization note |\n|---:|---|---:|---|---|---|\n| 1 | 01:35.7–01:39 | 15 | Scene title | `GRANDPARENTS` | Reveal title before the two individual words. |\n| 2 | 01:39–01:44.5 | 15 | Grandfather portrait, one cohesive elderly figure | `grandfather` / `ông` | Reveal the portrait, English headword, then Vietnamese gloss. |\n| 3 | 01:44.5–01:53 | 16 | Grandmother portrait, one cohesive elderly figure | `grandmother` / `bà` | Keep a clear white gap from the grandfather portrait. |\n| 4 | 01:53–02:02 | 17 | Grouping indicator between the two grandparents | `grandparents` / `ông bà` | Reveal the collective word after both individual labels. |\n| 5 | 02:02–02:10 | 18 | Brief visual recap of the pair | No new text | Emphasize the shared `grand-` beginning visually only; do not add spelling rules. |\n\n**Text inventory:** `GRANDPARENTS` (T0); `grandfather`, `grandmother`, `grandparents` (T2); `ông`, `bà`, `ông bà` (T5).\n\n\nBRIEF SCENE MATRIX ROW:\n| SCENE 04 | 01:35–02:10 | 35s | Teach grandparents | `grandfather` — ông; `grandmother` — bà; combined label `grandparents` — ông bà | Identify grandfather and grandmother, then combine as grandparents |",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 200,
+      "endMs": 1650,
+      "durationMs": 1450,
+      "text": "Tiếp theo là ông bà."
+    },
+    {
+      "index": 2,
+      "startMs": 2150,
+      "endMs": 3900,
+      "durationMs": 1750,
+      "text": "GRANDFATHER nghĩa là ông."
+    },
+    {
+      "index": 3,
+      "startMs": 4350,
+      "endMs": 5400,
+      "durationMs": 1050,
+      "text": "GRANDFATHER."
+    },
+    {
+      "index": 4,
+      "startMs": 5900,
+      "endMs": 7750,
+      "durationMs": 1850,
+      "text": "GRANDMOTHER nghĩa là bà."
+    },
+    {
+      "index": 5,
+      "startMs": 8200,
+      "endMs": 9350,
+      "durationMs": 1150,
+      "text": "GRANDMOTHER."
+    },
+    {
+      "index": 6,
+      "startMs": 9800,
+      "endMs": 12750,
+      "durationMs": 2950,
+      "text": "Hãy chú ý hai từ đều bắt đầu bằng GRAND."
+    },
+    {
+      "index": 7,
+      "startMs": 13150,
+      "endMs": 17900,
+      "durationMs": 4750,
+      "text": "Khi gọi chung ông và bà, chúng ta dùng GRANDPARENTS, nghĩa là ông bà."
+    },
+    {
+      "index": 8,
+      "startMs": 18400,
+      "endMs": 24700,
+      "durationMs": 6300,
+      "text": "GRANDFATHER là ông, GRANDMOTHER là bà, còn GRANDPARENTS là cả ông bà."
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 388,
+        "y": 42,
+        "width": 89,
+        "height": 172
+      },
+      "skeletonLengthPx": 92.3
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "title",
+      "colorClass": "black",
+      "region": {
+        "x": 492,
+        "y": 74,
+        "width": 730,
+        "height": 103
+      },
+      "skeletonLengthPx": 2709.6
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 1236,
+        "y": 37,
+        "width": 88,
+        "height": 170
+      },
+      "skeletonLengthPx": 103.5
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 489,
+        "y": 216,
+        "width": 246,
+        "height": 288
+      },
+      "skeletonLengthPx": 2257.9
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1052,
+        "y": 208,
+        "width": 198,
+        "height": 296
+      },
+      "skeletonLengthPx": 1760.3
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 448,
+        "y": 515,
+        "width": 341,
+        "height": 79
+      },
+      "skeletonLengthPx": 1028.8
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 968,
+        "y": 515,
+        "width": 368,
+        "height": 79
+      },
+      "skeletonLengthPx": 999.1
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 565,
+        "y": 582,
+        "width": 104,
+        "height": 79
+      },
+      "skeletonLengthPx": 343.8
+    },
+    {
+      "candidateId": "C09",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 1116,
+        "y": 582,
+        "width": 70,
+        "height": 62
+      },
+      "skeletonLengthPx": 262.1
+    },
+    {
+      "candidateId": "C10",
+      "preliminaryType": "connector",
+      "colorClass": "black",
+      "region": {
+        "x": 609,
+        "y": 650,
+        "width": 549,
+        "height": 71
+      },
+      "skeletonLengthPx": 797.7
+    },
+    {
+      "candidateId": "C11",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 676,
+        "y": 721,
+        "width": 380,
+        "height": 77
+      },
+      "skeletonLengthPx": 1048.9
+    },
+    {
+      "candidateId": "C12",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 771,
+        "y": 786,
+        "width": 189,
+        "height": 79
+      },
+      "skeletonLengthPx": 577.0
+    }
+  ]
+}

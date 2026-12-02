@@ -179,10 +179,16 @@ class RegionStreamRenderer:
             x0, y0, x1, y1 = _scaled_rect(el["region"], self.sx, self.sy, self.out_w, self.out_h)
             self.element_rects.append((x0, y0, x1, y1))
             m = np.zeros((self.out_h, self.out_w), dtype=bool)
-            m[y0:y1, x0:x1] = True
+            subs = el.get("subRegions")
+            if isinstance(subs, list) and subs and not el.get("manualLocked"):
+                for sr_box in subs:
+                    sx0, sy0, sx1, sy1 = _scaled_rect(sr_box, self.sx, self.sy, self.out_w, self.out_h)
+                    m[sy0:sy1, sx0:sx1] = True
+            else:
+                m[y0:y1, x0:x1] = True
             self.element_rect_masks.append(m)
 
-        self.element_areas = [max(1, (r[2] - r[0]) * (r[3] - r[1])) for r in self.element_rects]
+        self.element_areas = [max(1, int(np.count_nonzero(m))) for m in self.element_rect_masks]
         self.element_ink_mask = [np.zeros((self.out_h, self.out_w), dtype=bool) for _ in range(n_elems)]
         self.element_safe_mask = [m.copy() for m in self.element_rect_masks]
 
@@ -270,21 +276,22 @@ class RegionStreamRenderer:
         cfg = self.cfg
         el_type = (element.get("elementType") or element.get("type") or element.get("role") or "object").lower() if element else "object"
 
-        # 1. Nếu là các cử chỉ hình học vector giảng dạy
-        if element and el_type in ["underline", "circle", "arrow", "box"]:
+        # 1. Nếu là các cử chỉ hình học vector tổng hợp (khi vùng không chứa nét mực gốc, hoặc circle/arrow/box)
+        region_ink = self.ink_pixels & allowed
+        if element and el_type in ["circle", "arrow", "box"] and not region_ink.any():
             x0, y0, x1, y1 = _scaled_rect(element["region"], self.sx, self.sy, self.out_w, self.out_h)
-            if el_type == "underline":
-                return sr.generate_underline_strokes(x0, y0, x1, y1, spacing=cfg.skeleton_resample_spacing)
-            elif el_type == "circle":
+            if el_type == "circle":
                 return sr.generate_circle_strokes(x0, y0, x1, y1, clockwise=True, spacing=cfg.skeleton_resample_spacing)
             elif el_type == "arrow":
                 direction = element.get("reveal", {}).get("direction", "left_to_right")
                 return sr.generate_arrow_strokes(x0, y0, x1, y1, direction=direction)
             elif el_type == "box":
                 return sr.generate_box_strokes(x0, y0, x1, y1)
+        if element and el_type == "underline" and not region_ink.any():
+            x0, y0, x1, y1 = _scaled_rect(element["region"], self.sx, self.sy, self.out_w, self.out_h)
+            return sr.generate_underline_strokes(x0, y0, x1, y1, spacing=cfg.skeleton_resample_spacing)
 
-        # 2. Trích xuất skeleton từ ma trận pixel mực
-        region_ink = self.ink_pixels & allowed
+        # 2. Trích xuất skeleton từ ma trận pixel mực thực tế (bám sát 100% nét vẽ tay thật của chữ, gạch chân, dấu tích ✓)
         if not region_ink.any():
             return []
         skel = sr._zhang_suen_skeleton(region_ink, max_iterations=160)
@@ -305,9 +312,9 @@ class RegionStreamRenderer:
             if len(pts) >= 1:
                 out.append([(int(round(x)), int(round(y))) for x, y in pts])
 
-        # Luôn dùng thuật toán Smart Component Flow hoàn thiện dứt điểm 100% từng chữ cái và hình vẽ từ trái sang phải
+        # Luôn dùng thuật toán Smart Component Flow v3.0 hoàn thiện dứt điểm từng dòng, từng chữ và đi chuẩn hướng ký hiệu
         direction = element.get("reveal", {}).get("direction", "left_to_right") if element else "left_to_right"
-        return sr.order_smart_strokes(out, direction=direction)
+        return sr.order_smart_strokes(out, direction=direction, elem_type=el_type)
 
     # ── 落墨（限制在 allowed 内）──
     def _reveal_ink_segment(self, a: tuple[int, int], b: tuple[int, int], allowed: np.ndarray, radius: int | None = None) -> None:
@@ -539,7 +546,7 @@ class RegionStreamRenderer:
                         needs_color_wash = False
                     elif el_color_mode == "wash":
                         needs_color_wash = True
-                    elif el_type in ["text", "title", "container", "connector", "accent", "item_row", "box", "underline", "circle", "arrow", "icon", "line_art"]:
+                    elif el_type in ["text", "title", "container", "connector", "accent", "checkmark", "answer_reveal", "item_row", "box", "underline", "circle", "arrow", "icon", "line_art"]:
                         needs_color_wash = False
                     else:
                         needs_color_wash = _has_solid_color_fill(crop)

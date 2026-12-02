@@ -1,0 +1,76 @@
+{
+  "elements": [
+    {
+      "sources": ["C02"],
+      "label": "Tiêu đề: PARENTS",
+      "role": "title",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C04"],
+      "label": "Hình minh họa: Người bố",
+      "role": "illustration",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C06"],
+      "label": "Từ tiếng Anh: father",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C08"],
+      "label": "Nghĩa tiếng Việt: bố",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C05"],
+      "label": "Hình minh họa: Người mẹ",
+      "role": "illustration",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C07"],
+      "label": "Từ tiếng Anh: mother",
+      "role": "text",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C10"],
+      "label": "Nghĩa tiếng Việt: mẹ",
+      "role": "text",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C09"],
+      "label": "Dấu ngoặc nhọn kết nối",
+      "role": "connector",
+      "cue_index": 5
+    },
+    {
+      "sources": ["C11"],
+      "label": "Từ tiếng Anh: parents",
+      "role": "text",
+      "cue_index": 5
+    },
+    {
+      "sources": ["C12"],
+      "label": "Nghĩa tiếng Việt: bố mẹ",
+      "role": "text",
+      "cue_index": 6
+    },
+    {
+      "sources": ["C01"],
+      "label": "Tia nhấn cam bên trái tiêu đề PARENTS",
+      "role": "accent",
+      "cue_index": 8
+    },
+    {
+      "sources": ["C03"],
+      "label": "Tia nhấn cam bên phải tiêu đề PARENTS",
+      "role": "accent",
+      "cue_index": 8
+    }
+  ]
+}

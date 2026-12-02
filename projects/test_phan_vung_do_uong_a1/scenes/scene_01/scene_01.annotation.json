@@ -1,0 +1,838 @@
+{
+  "sceneId": "scene_01",
+  "imagePath": "scene_01.png",
+  "sceneDurationMs": 34600,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "elements": [
+    {
+      "id": "el-01-el-01-title",
+      "sequence": 1,
+      "label": "Tiêu đề chính DRINKS",
+      "role": "title",
+      "elementType": "title",
+      "type": "title",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "subRegions": [
+        {
+          "x": 811,
+          "y": 42,
+          "width": 81,
+          "height": 117
+        },
+        {
+          "x": 1031,
+          "y": 43,
+          "width": 78,
+          "height": 116
+        },
+        {
+          "x": 1109,
+          "y": 43,
+          "width": 73,
+          "height": 116
+        },
+        {
+          "x": 722,
+          "y": 44,
+          "width": 82,
+          "height": 114
+        },
+        {
+          "x": 898,
+          "y": 44,
+          "width": 26,
+          "height": 114
+        },
+        {
+          "x": 935,
+          "y": 44,
+          "width": 86,
+          "height": 114
+        }
+      ],
+      "region": {
+        "x": 721,
+        "y": 41,
+        "width": 462,
+        "height": 119
+      },
+      "reveal": {
+        "startMs": 180,
+        "durationMs": 1441,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 1492.7
+    },
+    {
+      "id": "el-02-el-02-accent",
+      "sequence": 2,
+      "label": "Tia nhấn cam bên trái tiêu đề",
+      "role": "accent",
+      "elementType": "accent",
+      "type": "accent",
+      "colorMode": "auto",
+      "action": "highlight",
+      "ccIds": [
+        1,
+        10,
+        11
+      ],
+      "subRegions": [
+        {
+          "x": 636,
+          "y": 38,
+          "width": 55,
+          "height": 45
+        },
+        {
+          "x": 619,
+          "y": 94,
+          "width": 60,
+          "height": 23
+        },
+        {
+          "x": 643,
+          "y": 119,
+          "width": 47,
+          "height": 46
+        }
+      ],
+      "region": {
+        "x": 618,
+        "y": 37,
+        "width": 74,
+        "height": 129
+      },
+      "reveal": {
+        "startMs": 1782,
+        "durationMs": 545,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 213.3
+    },
+    {
+      "id": "el-03-el-03-accent",
+      "sequence": 3,
+      "label": "Tia nhấn cam bên phải tiêu đề",
+      "role": "accent",
+      "elementType": "accent",
+      "type": "accent",
+      "colorMode": "auto",
+      "action": "highlight",
+      "ccIds": [
+        2,
+        9,
+        12
+      ],
+      "subRegions": [
+        {
+          "x": 1211,
+          "y": 38,
+          "width": 46,
+          "height": 45
+        },
+        {
+          "x": 1221,
+          "y": 86,
+          "width": 61,
+          "height": 22
+        },
+        {
+          "x": 1210,
+          "y": 120,
+          "width": 55,
+          "height": 44
+        }
+      ],
+      "region": {
+        "x": 1209,
+        "y": 37,
+        "width": 74,
+        "height": 128
+      },
+      "reveal": {
+        "startMs": 2388,
+        "durationMs": 520,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 194.1
+    },
+    {
+      "id": "el-04-el-04-text-p1",
+      "sequence": 4,
+      "label": "Phụ đề Đồ uống",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        13,
+        14,
+        15
+      ],
+      "subRegions": [
+        {
+          "x": 877,
+          "y": 172,
+          "width": 36,
+          "height": 31
+        },
+        {
+          "x": 968,
+          "y": 172,
+          "width": 42,
+          "height": 31
+        },
+        {
+          "x": 822,
+          "y": 183,
+          "width": 89,
+          "height": 61
+        }
+      ],
+      "region": {
+        "x": 821,
+        "y": 171,
+        "width": 190,
+        "height": 74
+      },
+      "reveal": {
+        "startMs": 2966,
+        "durationMs": 520,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 387.9
+    },
+    {
+      "id": "el-05-el-04-text-p2",
+      "sequence": 5,
+      "label": "Phụ đề Đồ uống (dòng 2)",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "subRegions": [
+        {
+          "x": 1037,
+          "y": 199,
+          "width": 39,
+          "height": 66
+        },
+        {
+          "x": 926,
+          "y": 200,
+          "width": 39,
+          "height": 45
+        },
+        {
+          "x": 962,
+          "y": 201,
+          "width": 40,
+          "height": 43
+        },
+        {
+          "x": 1001,
+          "y": 200,
+          "width": 38,
+          "height": 44
+        }
+      ],
+      "region": {
+        "x": 925,
+        "y": 198,
+        "width": 152,
+        "height": 68
+      },
+      "reveal": {
+        "startMs": 3526,
+        "durationMs": 546,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 428.7
+    },
+    {
+      "id": "el-06-el-05-container",
+      "sequence": 6,
+      "label": "Khung viền bo góc lớn",
+      "role": "container",
+      "elementType": "container",
+      "type": "container",
+      "colorMode": "auto",
+      "action": "draw_container",
+      "ccIds": [
+        20
+      ],
+      "subRegions": [
+        {
+          "x": 156,
+          "y": 287,
+          "width": 1589,
+          "height": 506
+        }
+      ],
+      "region": {
+        "x": 155,
+        "y": 286,
+        "width": 1591,
+        "height": 508
+      },
+      "reveal": {
+        "startMs": 4500,
+        "durationMs": 2142,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 3178.0
+    },
+    {
+      "id": "el-07-el-06-illustration",
+      "sequence": 7,
+      "label": "Hình minh họa cốc nước",
+      "role": "illustration",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "ccIds": [
+        23,
+        24,
+        25
+      ],
+      "subRegions": [
+        {
+          "x": 315,
+          "y": 339,
+          "width": 164,
+          "height": 217
+        },
+        {
+          "x": 327,
+          "y": 352,
+          "width": 40,
+          "height": 15
+        },
+        {
+          "x": 331,
+          "y": 402,
+          "width": 132,
+          "height": 141
+        }
+      ],
+      "region": {
+        "x": 314,
+        "y": 338,
+        "width": 166,
+        "height": 219
+      },
+      "reveal": {
+        "startMs": 7500,
+        "durationMs": 994,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 1232.8
+    },
+    {
+      "id": "el-08-el-07-text",
+      "sequence": 8,
+      "label": "Từ tiếng Anh water",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        31,
+        35,
+        36,
+        37,
+        39
+      ],
+      "subRegions": [
+        {
+          "x": 386,
+          "y": 585,
+          "width": 46,
+          "height": 79
+        },
+        {
+          "x": 339,
+          "y": 605,
+          "width": 51,
+          "height": 60
+        },
+        {
+          "x": 429,
+          "y": 605,
+          "width": 52,
+          "height": 59
+        },
+        {
+          "x": 481,
+          "y": 605,
+          "width": 43,
+          "height": 59
+        },
+        {
+          "x": 270,
+          "y": 606,
+          "width": 71,
+          "height": 58
+        }
+      ],
+      "region": {
+        "x": 269,
+        "y": 584,
+        "width": 256,
+        "height": 82
+      },
+      "reveal": {
+        "startMs": 8605,
+        "durationMs": 760,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 720.7
+    },
+    {
+      "id": "el-09-el-08-text",
+      "sequence": 9,
+      "label": "Nghĩa tiếng Việt nước",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        46,
+        50,
+        53
+      ],
+      "subRegions": [
+        {
+          "x": 397,
+          "y": 688,
+          "width": 75,
+          "height": 64
+        },
+        {
+          "x": 361,
+          "y": 700,
+          "width": 45,
+          "height": 53
+        },
+        {
+          "x": 323,
+          "y": 708,
+          "width": 38,
+          "height": 44
+        }
+      ],
+      "region": {
+        "x": 322,
+        "y": 687,
+        "width": 151,
+        "height": 67
+      },
+      "reveal": {
+        "startMs": 9800,
+        "durationMs": 1782,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 430.2
+    },
+    {
+      "id": "el-10-el-09-illustration",
+      "sequence": 10,
+      "label": "Hình minh họa hộp sữa",
+      "role": "illustration",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "ccIds": [
+        22,
+        26,
+        27,
+        28
+      ],
+      "subRegions": [
+        {
+          "x": 863,
+          "y": 323,
+          "width": 175,
+          "height": 233
+        },
+        {
+          "x": 901,
+          "y": 429,
+          "width": 8,
+          "height": 8
+        },
+        {
+          "x": 946,
+          "y": 500,
+          "width": 9,
+          "height": 12
+        },
+        {
+          "x": 943,
+          "y": 510,
+          "width": 12,
+          "height": 10
+        }
+      ],
+      "region": {
+        "x": 862,
+        "y": 322,
+        "width": 177,
+        "height": 235
+      },
+      "reveal": {
+        "startMs": 15900,
+        "durationMs": 930,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 1042.4
+    },
+    {
+      "id": "el-11-el-10-text",
+      "sequence": 11,
+      "label": "Từ tiếng Anh milk",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        29,
+        30,
+        33,
+        40,
+        43
+      ],
+      "subRegions": [
+        {
+          "x": 966,
+          "y": 579,
+          "width": 20,
+          "height": 86
+        },
+        {
+          "x": 990,
+          "y": 579,
+          "width": 49,
+          "height": 86
+        },
+        {
+          "x": 941,
+          "y": 586,
+          "width": 22,
+          "height": 21
+        },
+        {
+          "x": 864,
+          "y": 606,
+          "width": 75,
+          "height": 59
+        },
+        {
+          "x": 942,
+          "y": 609,
+          "width": 19,
+          "height": 56
+        }
+      ],
+      "region": {
+        "x": 863,
+        "y": 578,
+        "width": 177,
+        "height": 88
+      },
+      "reveal": {
+        "startMs": 16934,
+        "durationMs": 644,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 499.3
+    },
+    {
+      "id": "el-12-el-11-text",
+      "sequence": 12,
+      "label": "Nghĩa tiếng Việt sữa",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        47,
+        51,
+        52
+      ],
+      "subRegions": [
+        {
+          "x": 931,
+          "y": 689,
+          "width": 33,
+          "height": 19
+        },
+        {
+          "x": 929,
+          "y": 701,
+          "width": 74,
+          "height": 52
+        },
+        {
+          "x": 896,
+          "y": 707,
+          "width": 35,
+          "height": 46
+        }
+      ],
+      "region": {
+        "x": 895,
+        "y": 688,
+        "width": 109,
+        "height": 66
+      },
+      "reveal": {
+        "startMs": 18050,
+        "durationMs": 1665,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 350.8
+    },
+    {
+      "id": "el-13-el-12-illustration",
+      "sequence": 13,
+      "label": "Hình minh họa ly nước ép",
+      "role": "illustration",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "ccIds": [
+        21
+      ],
+      "subRegions": [
+        {
+          "x": 1444,
+          "y": 307,
+          "width": 171,
+          "height": 249
+        }
+      ],
+      "region": {
+        "x": 1443,
+        "y": 306,
+        "width": 173,
+        "height": 251
+      },
+      "reveal": {
+        "startMs": 23650,
+        "durationMs": 764,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 491.0
+    },
+    {
+      "id": "el-14-el-13-text",
+      "sequence": 14,
+      "label": "Từ tiếng Anh juice",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        32,
+        34,
+        38,
+        41,
+        42,
+        44,
+        45
+      ],
+      "subRegions": [
+        {
+          "x": 1498,
+          "y": 585,
+          "width": 22,
+          "height": 22
+        },
+        {
+          "x": 1423,
+          "y": 586,
+          "width": 21,
+          "height": 21
+        },
+        {
+          "x": 1569,
+          "y": 605,
+          "width": 52,
+          "height": 59
+        },
+        {
+          "x": 1447,
+          "y": 606,
+          "width": 49,
+          "height": 58
+        },
+        {
+          "x": 1521,
+          "y": 606,
+          "width": 49,
+          "height": 58
+        },
+        {
+          "x": 1405,
+          "y": 608,
+          "width": 39,
+          "height": 82
+        },
+        {
+          "x": 1499,
+          "y": 609,
+          "width": 20,
+          "height": 56
+        }
+      ],
+      "region": {
+        "x": 1404,
+        "y": 584,
+        "width": 218,
+        "height": 105
+      },
+      "reveal": {
+        "startMs": 24499,
+        "durationMs": 855,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 615.2
+    },
+    {
+      "id": "el-15-el-14-text",
+      "sequence": 15,
+      "label": "Nghĩa tiếng Việt nước ép",
+      "role": "text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "ccIds": [
+        48,
+        49,
+        54,
+        55,
+        56
+      ],
+      "subRegions": [
+        {
+          "x": 1433,
+          "y": 688,
+          "width": 79,
+          "height": 65
+        },
+        {
+          "x": 1556,
+          "y": 688,
+          "width": 40,
+          "height": 65
+        },
+        {
+          "x": 1395,
+          "y": 709,
+          "width": 38,
+          "height": 44
+        },
+        {
+          "x": 1506,
+          "y": 708,
+          "width": 38,
+          "height": 45
+        },
+        {
+          "x": 1594,
+          "y": 708,
+          "width": 40,
+          "height": 65
+        }
+      ],
+      "region": {
+        "x": 1394,
+        "y": 689,
+        "width": 241,
+        "height": 85
+      },
+      "reveal": {
+        "startMs": 25800,
+        "durationMs": 1935,
+        "direction": "left_to_right",
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      },
+      "skeletonLengthPx": 706.2
+    }
+  ]
+}

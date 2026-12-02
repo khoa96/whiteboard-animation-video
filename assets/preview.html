@@ -105,10 +105,16 @@
       <label>Tên vùng</label><input type="text" id="f_label" disabled>
       <label>Phân loại</label>
       <select id="f_type" disabled>
-        <option value="text">Chữ viết / Tiêu đề / Công thức</option>
+        <option value="text">Chữ viết / Từ vựng / Câu mẫu</option>
+        <option value="title">Tiêu đề chính (Title)</option>
+        <option value="illustration">Hình minh họa nhân vật / đồ vật</option>
         <option value="underline">Gạch chân từ khóa (Underline)</option>
+        <option value="checkmark">Dấu tích đáp án đúng (Checkmark ✓)</option>
         <option value="circle">Khoanh tròn đáp án (Circle)</option>
+        <option value="connector">Ngoặc gộp / Đường nối (Connector)</option>
         <option value="arrow">Mũi tên chỉ dẫn (Arrow)</option>
+        <option value="container">Khung bao thẻ / bảng (Container)</option>
+        <option value="accent">Tia nhấn / Ký hiệu phụ (Accent)</option>
         <option value="box">Đóng khung ghi chú (Box)</option>
         <option value="icon">Biểu tượng nét đơn sắc (Icon)</option>
         <option value="colored_image">Hình minh họa nhiều màu</option>
@@ -400,13 +406,20 @@ function syncHandPath(e) {
 }
 function applyEditor() {
   const e = els()[S.sel]; if (!e) return;
+  const prevRect = { ...e.region };
   e.label = $('f_label').value || e.label;
   e.type = $('f_type').value;
+  e.elementType = e.type;
   e.colorMode = $('f_color_mode').value;
   e.region.x = Math.max(0, Math.round(+$('f_x').value || 0));
   e.region.y = Math.max(0, Math.round(+$('f_y').value || 0));
   e.region.width = Math.max(1, Math.round(+$('f_w').value || 1));
   e.region.height = Math.max(1, Math.round(+$('f_h').value || 1));
+  if (prevRect.x !== e.region.x || prevRect.y !== e.region.y || prevRect.width !== e.region.width || prevRect.height !== e.region.height) {
+    e.manualLocked = true;
+    delete e.ccIds;
+    delete e.subRegions;
+  }
   e.reveal.direction = $('f_dir').value;
   let start = Math.max(0, Math.round(+$('f_start').value || 0));
   let end = Math.max(start + 100, Math.round(+$('f_end').value || 0));
@@ -462,6 +475,9 @@ canvas.addEventListener('pointermove', evt => {
     if (h.includes('b')) bottom = clamp(base.y+base.height+dy, top+min, H);
     r.x = Math.round(left); r.y = Math.round(top); r.width = Math.round(right-left); r.height = Math.round(bottom-top);
   }
+  els()[S.sel].manualLocked = true;
+  delete els()[S.sel].ccIds;
+  delete els()[S.sel].subRegions;
   syncHandPath(els()[S.sel]); markDirty(); syncEditor(); render();
 });
 canvas.addEventListener('pointerup', () => { S.drag = null; });
