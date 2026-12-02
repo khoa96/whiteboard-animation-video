@@ -1,0 +1,40 @@
+{
+  "totalDurationMs": 15610,
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 200,
+      "endMs": 1360,
+      "durationMs": 1160,
+      "text": "Nhìn bức tranh này nhé!"
+    },
+    {
+      "index": 2,
+      "startMs": 1540,
+      "endMs": 4400,
+      "durationMs": 2860,
+      "text": "Bạn có thể gọi tên những người trong gia đình bằng tiếng Anh không?"
+    },
+    {
+      "index": 3,
+      "startMs": 5020,
+      "endMs": 8550,
+      "durationMs": 3530,
+      "text": "Trong ba phút, chúng ta sẽ học tám từ vựng rất quen thuộc về gia đình."
+    },
+    {
+      "index": 4,
+      "startMs": 8900,
+      "endMs": 13350,
+      "durationMs": 4450,
+      "text": "Chúng ta bắt đầu với từ FAMILY, nghĩa là gia đình."
+    },
+    {
+      "index": 5,
+      "startMs": 13700,
+      "endMs": 15500,
+      "durationMs": 1800,
+      "text": "Hãy cùng nhìn và đọc theo nhé!"
+    }
+  ]
+}

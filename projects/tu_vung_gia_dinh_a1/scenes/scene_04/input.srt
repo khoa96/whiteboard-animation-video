@@ -1,0 +1,31 @@
+1
+00:00:00,200 --> 00:00:01,650
+Tiếp theo là ông bà.
+
+2
+00:00:02,150 --> 00:00:03,900
+GRANDFATHER nghĩa là ông.
+
+3
+00:00:04,350 --> 00:00:05,400
+GRANDFATHER.
+
+4
+00:00:05,900 --> 00:00:07,750
+GRANDMOTHER nghĩa là bà.
+
+5
+00:00:08,200 --> 00:00:09,350
+GRANDMOTHER.
+
+6
+00:00:09,800 --> 00:00:12,750
+Hãy chú ý hai từ đều bắt đầu bằng GRAND.
+
+7
+00:00:13,150 --> 00:00:17,900
+Khi gọi chung ông và bà, chúng ta dùng GRANDPARENTS, nghĩa là ông bà.
+
+8
+00:00:18,400 --> 00:00:24,700
+GRANDFATHER là ông, GRANDMOTHER là bà, còn GRANDPARENTS là cả ông bà.

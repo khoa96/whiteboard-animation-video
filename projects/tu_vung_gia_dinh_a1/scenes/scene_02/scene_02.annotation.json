@@ -1,0 +1,165 @@
+{
+  "sceneId": "scene_02",
+  "imagePath": "scene_02.png",
+  "sceneDurationMs": 27810,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "elements": [
+    {
+      "id": "el-01-el-01-title",
+      "sequence": 1,
+      "label": "Title: PARENTS with accent marks",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 519,
+        "y": 36,
+        "width": 549,
+        "height": 131
+      },
+      "reveal": {
+        "startMs": 200,
+        "durationMs": 1520,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-02-el-02-father-portrait",
+      "sequence": 2,
+      "label": "Illustration: Father portrait",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 406,
+        "y": 175,
+        "width": 261,
+        "height": 292
+      },
+      "reveal": {
+        "startMs": 1720,
+        "durationMs": 1520,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-03-el-03-father-text",
+      "sequence": 3,
+      "label": "Text: father / bố",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 436,
+        "y": 474,
+        "width": 216,
+        "height": 142
+      },
+      "reveal": {
+        "startMs": 3660,
+        "durationMs": 2960,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-04-el-04-mother-portrait",
+      "sequence": 4,
+      "label": "Illustration: Mother portrait",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 954,
+        "y": 186,
+        "width": 233,
+        "height": 282
+      },
+      "reveal": {
+        "startMs": 7180,
+        "durationMs": 3140,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-05-el-05-mother-text",
+      "sequence": 5,
+      "label": "Text: mother / mẹ",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 944,
+        "y": 478,
+        "width": 243,
+        "height": 140
+      },
+      "reveal": {
+        "startMs": 10840,
+        "durationMs": 3260,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-06-el-06-connector-bracket",
+      "sequence": 6,
+      "label": "Connector: Curly bracket uniting parents",
+      "elementType": "accent",
+      "type": "accent",
+      "colorMode": "auto",
+      "action": "highlight",
+      "region": {
+        "x": 537,
+        "y": 617,
+        "width": 533,
+        "height": 85
+      },
+      "reveal": {
+        "startMs": 14700,
+        "durationMs": 3560,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-07-el-07-parents-text",
+      "sequence": 7,
+      "label": "Text: parents / bố mẹ",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 670,
+        "y": 706,
+        "width": 258,
+        "height": 159
+      },
+      "reveal": {
+        "startMs": 18680,
+        "durationMs": 2160,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "project_name": "tu_vung_gia_dinh_a1",
+  "title": "Từ vựng chủ đề gia đình (A1)",
+  "version": "1.0.0",
+  "settings": {
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "canvas_color": "#FFFFFF",
+    "production_fps": 60,
+    "draft_fps": 30,
+    "voice": {
+      "engine": "tts-voiceover-engine",
+      "custom_voice_id": "voice_xnxd3uit2744",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "subtitles": {
+      "enabled": true,
+      "preset": "dark_slate_obsidian",
+      "font_name": "Be Vietnam Pro Bold",
+      "font_size": 60,
+      "font_size_min": 44,
+      "font_size_max": 60,
+      "font_weight": 700,
+      "italic": false,
+      "primary_color": "&H00FFFFFF",
+      "accent_color": "#F5A623",
+      "secondary_color": "&H0023A6F5",
+      "letter_spacing": 0.2,
+      "line_height": 1.18,
+      "background_mode": "rounded_rect",
+      "background_color": "#14171F",
+      "background_opacity": 0.75,
+      "background_radius": 22,
+      "background_padding_x": 48,
+      "background_padding_y": 16,
+      "border_color": "#334155",
+      "border_width": 2.0,
+      "shadow": 2.0,
+      "alignment": 5,
+      "anchor_x": 960,
+      "anchor_y": 980,
+      "dock_mode": "dynamic_fit",
+      "max_width": 1840,
+      "max_lines": 1,
+      "margin_l": 40,
+      "margin_r": 40,
+      "max_chars_per_line": 75
+    }
+  }
+}

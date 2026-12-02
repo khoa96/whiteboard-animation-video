@@ -1,0 +1,31 @@
+1
+00:00:00,200 --> 00:00:03,240
+Đầu tiên là FATHER, nghĩa là bố.
+
+2
+00:00:03,660 --> 00:00:06,620
+FATHER. Đây là người bố trong gia đình.
+
+3
+00:00:07,180 --> 00:00:10,320
+Tiếp theo là MOTHER, nghĩa là mẹ.
+
+4
+00:00:10,840 --> 00:00:14,100
+MOTHER. Hãy đọc lại một lần nữa nhé!
+
+5
+00:00:14,700 --> 00:00:18,260
+Khi nói cả bố và mẹ, chúng ta dùng từ PARENTS.
+
+6
+00:00:18,680 --> 00:00:20,840
+PARENTS có nghĩa là bố mẹ.
+
+7
+00:00:21,400 --> 00:00:24,800
+FATHER và MOTHER là hai thành viên riêng lẻ.
+
+8
+00:00:25,040 --> 00:00:27,760
+Còn PARENTS là cách gọi chung cả hai người.

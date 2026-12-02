@@ -1,0 +1,165 @@
+{
+  "sceneId": "scene_04",
+  "imagePath": "scene_04.png",
+  "sceneDurationMs": 24870,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "elements": [
+    {
+      "id": "el-01-el-01-title",
+      "sequence": 1,
+      "label": "Title: GRANDPARENTS with sparkles",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 386,
+        "y": 36,
+        "width": 936,
+        "height": 179
+      },
+      "reveal": {
+        "startMs": 200,
+        "durationMs": 1450,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-02-el-02-grandfather-img",
+      "sequence": 2,
+      "label": "Illustration: Grandfather",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 487,
+        "y": 214,
+        "width": 249,
+        "height": 293
+      },
+      "reveal": {
+        "startMs": 2150,
+        "durationMs": 875,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-03-el-03-grandfather-text",
+      "sequence": 3,
+      "label": "Text: grandfather / ông",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 446,
+        "y": 513,
+        "width": 342,
+        "height": 144
+      },
+      "reveal": {
+        "startMs": 3025,
+        "durationMs": 875,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-04-el-04-grandmother-img",
+      "sequence": 4,
+      "label": "Illustration: Grandmother",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 1050,
+        "y": 206,
+        "width": 202,
+        "height": 300
+      },
+      "reveal": {
+        "startMs": 5900,
+        "durationMs": 925,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-05-el-05-grandmother-text",
+      "sequence": 5,
+      "label": "Text: grandmother / bà",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 966,
+        "y": 513,
+        "width": 371,
+        "height": 132
+      },
+      "reveal": {
+        "startMs": 6825,
+        "durationMs": 925,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-06-el-06-connector-bracket",
+      "sequence": 6,
+      "label": "Grouping bracket and arrow",
+      "elementType": "accent",
+      "type": "accent",
+      "colorMode": "auto",
+      "action": "highlight",
+      "region": {
+        "x": 607,
+        "y": 648,
+        "width": 551,
+        "height": 68
+      },
+      "reveal": {
+        "startMs": 13150,
+        "durationMs": 2375,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-07-el-07-grandparents-text",
+      "sequence": 7,
+      "label": "Collective text: grandparents / ông bà",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 674,
+        "y": 718,
+        "width": 384,
+        "height": 144
+      },
+      "reveal": {
+        "startMs": 15525,
+        "durationMs": 2375,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    }
+  ]
+}

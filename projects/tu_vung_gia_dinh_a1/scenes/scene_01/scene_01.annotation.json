@@ -1,0 +1,121 @@
+{
+  "sceneId": "scene_01",
+  "imagePath": "scene_01.png",
+  "sceneDurationMs": 15610,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "elements": [
+    {
+      "id": "el-01-el-01-title",
+      "sequence": 1,
+      "label": "Title: FAMILY",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 707,
+        "y": 94,
+        "width": 555,
+        "height": 148
+      },
+      "reveal": {
+        "startMs": 1540,
+        "durationMs": 1430,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-02-el-02-subtitle",
+      "sequence": 2,
+      "label": "Vietnamese gloss: Gia đình",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 772,
+        "y": 258,
+        "width": 425,
+        "height": 117
+      },
+      "reveal": {
+        "startMs": 2970,
+        "durationMs": 1430,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-03-el-03-family-illustration",
+      "sequence": 3,
+      "label": "Family-of-four illustration",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 653,
+        "y": 394,
+        "width": 706,
+        "height": 470
+      },
+      "reveal": {
+        "startMs": 5020,
+        "durationMs": 3530,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-04-orange-accents-left",
+      "sequence": 4,
+      "label": "Tia nhấn cam bên trái",
+      "elementType": "accent",
+      "type": "accent",
+      "colorMode": "auto",
+      "action": "highlight",
+      "region": {
+        "x": 471,
+        "y": 46,
+        "width": 209,
+        "height": 367
+      },
+      "reveal": {
+        "startMs": 8900,
+        "durationMs": 1800,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-05-orange-accents-right",
+      "sequence": 5,
+      "label": "Tia nhấn cam bên phải",
+      "elementType": "accent",
+      "type": "accent",
+      "colorMode": "auto",
+      "action": "highlight",
+      "region": {
+        "x": 1284,
+        "y": 36,
+        "width": 166,
+        "height": 362
+      },
+      "reveal": {
+        "startMs": 10800,
+        "durationMs": 1800,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    }
+  ]
+}

@@ -36,17 +36,24 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def get_api_key() -> str:
-    """Lấy Gemini API Key từ môi trường hoặc file .env."""
-    key = os.environ.get("GEMINI_API_KEY")
-    if key:
-        return key
+    """Lấy Gemini API Key từ môi trường hoặc file .env (hỗ trợ cả GEMINI_API_KEY và GEMINI_API_KEYS)."""
+    for env_name in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS", "GOOGLE_API_KEYS"):
+        val = os.environ.get(env_name, "").strip()
+        if val:
+            return val.split(",")[0].split(";")[0].strip().strip("'\"")
+
     env_file = REPO_ROOT / ".env"
     if env_file.exists():
         for line in env_file.read_text(encoding="utf-8").splitlines():
             line = line.strip()
-            if line.startswith("GEMINI_API_KEY="):
-                return line.split("=", 1)[1].strip()
-    raise ValueError("Không tìm thấy GEMINI_API_KEY trong môi trường hoặc file .env!")
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            if k.strip() in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS", "GOOGLE_API_KEYS"):
+                first_key = v.strip().strip("'\"").split(",")[0].split(";")[0].strip()
+                if first_key and "your_" not in first_key:
+                    return first_key
+    raise ValueError("Không tìm thấy GEMINI_API_KEY hợp lệ trong biến môi trường hoặc file .env!")
 
 
 def call_gemini_vision(img_bytes: bytes, prompt: str, api_key: str, models=("gemini-flash-latest", "gemini-pro-latest")) -> str:
@@ -84,17 +91,36 @@ def call_gemini_vision(img_bytes: bytes, prompt: str, api_key: str, models=("gem
 
 
 def extract_scene_matrix_context(proj_dir: Path, scene_name: str) -> str:
-    """Trích xuất mô tả phân cảnh từ scene_matrix.md hoặc beat_plan.json nếu có."""
-    matrix_file = proj_dir / "scene_matrix.md"
-    if matrix_file.exists():
-        content = matrix_file.read_text(encoding="utf-8")
-        idx_str = scene_name.replace("scene_", "SCENE ")
-        if idx_str in content:
-            parts = content.split(idx_str)
-            if len(parts) > 1:
-                chunk = parts[1].split("### SCENE")[0]
-                return f"SCENE MATRIX SPECIFICATION:\n{chunk[:2000]}"
-    return ""
+    """Trích xuất mô tả phân cảnh và bảng đối chiếu từ storyboard.md, scene_matrix.md và brief.md."""
+    snippets: List[str] = []
+    idx_str = scene_name.upper().replace("SCENE_", "SCENE ")
+
+    for fn in ["storyboard.md", "scene_matrix.md"]:
+        matrix_file = proj_dir / fn
+        if matrix_file.exists():
+            content = matrix_file.read_text(encoding="utf-8")
+            if idx_str in content.upper():
+                idx_pos = content.upper().find(idx_str)
+                rest = content[idx_pos:]
+                # Cắt tới tiêu đề SCENE tiếp theo nếu có
+                lines = rest.splitlines()
+                collected = [lines[0]]
+                for ln in lines[1:]:
+                    if ln.lstrip().startswith("#") and "SCENE " in ln.upper():
+                        break
+                    collected.append(ln)
+                snippets.append(f"STORYBOARD / SCENE SPECIFICATION ({fn}):\n" + "\n".join(collected)[:3500])
+                break
+
+    brief_file = proj_dir / "brief.md"
+    if brief_file.exists():
+        b_text = brief_file.read_text(encoding="utf-8")
+        for ln in b_text.splitlines():
+            if idx_str in ln.upper() and "|" in ln:
+                snippets.append(f"BRIEF SCENE MATRIX ROW:\n{ln.strip()}")
+                break
+
+    return "\n\n".join(snippets)
 
 
 def get_tight_ink_bbox(ink_mask: np.ndarray, x0: int, y0: int, x1: int, y1: int, pad: int = 4) -> Tuple[int, int, int, int]:
@@ -212,6 +238,9 @@ def segment_scene(scene_dir: Path, proj_dir: Path, force: bool = False) -> bool:
     if not cues_path.exists():
         print(f"⚠️ [Bỏ qua {scene_name}] Không tìm thấy timing_cues.json")
         return False
+    if not force and ann_path.exists() and ann_path.stat().st_size > 100:
+        print(f"  ⚡ [{scene_name}] Đã có sẵn {ann_path.name}, bỏ qua (dùng --force để phân vùng lại).")
+        return True
 
     print(f"\n=======================================================")
     print(f"🔍 BẮT ĐẦU PHÂN VÙNG THỊ GIÁC AI (AMSS v2.0) CHO: {scene_name.upper()}")
@@ -365,6 +394,8 @@ Output ONLY pure JSON. No markdown code blocks."""
                 "sequence": seq_counter,
                 "label": el.get("label", f"Object {seq_counter}"),
                 "elementType": elem_type,
+                "type": elem_type,
+                "colorMode": "auto",
                 "action": action,
                 "region": {
                     "x": rx,
@@ -385,6 +416,7 @@ Output ONLY pure JSON. No markdown code blocks."""
     annotation_data = {
         "sceneId": scene_name,
         "imagePath": f"{scene_name}.png",
+        "sceneDurationMs": total_dur_ms,
         "canvas": {
             "width": w_canvas,
             "height": h_canvas
@@ -568,6 +600,8 @@ Output ONLY pure JSON. No markdown code blocks."""
                     "sequence": seq_counter,
                     "label": el.get("label", f"Object {seq_counter}"),
                     "elementType": elem_type,
+                    "type": elem_type,
+                    "colorMode": "auto",
                     "action": action,
                     "region": {
                         "x": rx,
@@ -633,6 +667,8 @@ Output ONLY pure JSON. No markdown code blocks."""
                 "sequence": seq,
                 "label": el.get("label", f"Object {seq}"),
                 "elementType": elem_type,
+                "type": elem_type,
+                "colorMode": "auto",
                 "action": action,
                 "region": {
                     "x": rx,
@@ -675,16 +711,17 @@ Output ONLY pure JSON. No markdown code blocks."""
 
 def main():
     parser = argparse.ArgumentParser(description="Thuật toán phân vùng vi mô đa năng AI (AMSS Engine v2.0).")
-    parser.add_argument("--image", type=Path, help="Đường dẫn file ảnh đơn lẻ để phân vùng độc lập (Test Case)")
-    parser.add_argument("--output", type=Path, help="Đường dẫn file annotation.json xuất ra")
-    parser.add_argument("--preview", type=Path, help="Đường dẫn file preview regions.png xuất ra")
-    parser.add_argument("--duration", type=int, default=25000, help="Tổng thời lượng ước tính (ms)")
+    parser.add_argument("project_dir", nargs="?", type=Path, default=None, help="Đường dẫn thư mục dự án (VD: projects/ten_du_an)")
+    parser.add_argument("--project", type=Path, default=None, help="Đường dẫn thư mục dự án (tương đương tham số vị trí)")
+    parser.add_argument("--image", type=Path, help="Đường dẫn file ảnh đơn lẻ để phân vùng độc lập")
+    parser.add_argument("--output", type=Path, help="Đường dẫn file annotation.json xuất ra (khi dùng --image)")
+    parser.add_argument("--preview", type=Path, help="Đường dẫn file preview regions.png xuất ra (khi dùng --image)")
+    parser.add_argument("--duration", type=int, default=25000, help="Tổng thời lượng ước tính (ms, khi dùng --image không có cues)")
     parser.add_argument("--cues", type=Path, help="Đường dẫn file timing_cues.json để đồng bộ Master Clock âm thanh")
-    parser.add_argument("--project", type=Path, default=REPO_ROOT / "projects/project_articles_a_an", help="Đường dẫn thư mục dự án")
-    parser.add_argument("--scene", type=str, help="Tên scene cụ thể cần chạy (ví dụ: scene_08)")
-    parser.add_argument("--scenes", nargs="*", help="Danh sách scene cụ thể cần chạy")
-    parser.add_argument("--all", action="store_true", help="Chạy cho toàn bộ scenes trong dự án")
-    parser.add_argument("--force", action="store_true", help="Bắt buộc phân vùng lại")
+    parser.add_argument("--scene", type=str, help="Tên 1 scene cụ thể cần chạy (VD: scene_01)")
+    parser.add_argument("--scenes", nargs="*", help="Danh sách các scene cụ thể cần chạy (VD: scene_01 scene_02)")
+    parser.add_argument("--all", action="store_true", help="Chạy cho toàn bộ scenes trong dự án (mặc định khi truyền project_dir)")
+    parser.add_argument("--force", action="store_true", help="Bắt buộc gọi AI phân vùng lại kể cả khi đã có annotation.json")
     args = parser.parse_args()
 
     if args.image:
@@ -695,19 +732,31 @@ def main():
         success = segment_image_standalone(img_p, ann_p, out_preview=prev_p, total_dur_ms=args.duration, cues_path=cues_p)
         if success:
             print(f"🎉 Hoàn tất phân vùng độc lập cho ảnh: {img_p.name}")
+        else:
+            sys.exit(1)
         return
 
-    proj_dir = args.project.resolve()
+    raw_proj = args.project_dir or args.project
+    if not raw_proj:
+        parser.print_help()
+        sys.exit(1)
+
+    proj_dir = raw_proj.resolve() if raw_proj.exists() else (REPO_ROOT / "projects" / raw_proj.name).resolve()
     scenes_dir = proj_dir / "scenes"
+    if not scenes_dir.exists():
+        print(f"❌ Không tìm thấy thư mục scenes tại: {scenes_dir} (hãy chạy prepare_scenes.py trước).")
+        sys.exit(1)
 
     if args.scene:
         target_scenes = [args.scene]
     elif args.scenes:
         target_scenes = args.scenes
-    elif args.all:
-        target_scenes = sorted([p.name for p in scenes_dir.iterdir() if p.is_dir() and p.name.startswith("scene_")])
     else:
-        target_scenes = ["scene_05"]
+        target_scenes = sorted([p.name for p in scenes_dir.iterdir() if p.is_dir() and p.name.startswith("scene_")])
+
+    if not target_scenes:
+        print(f"❌ Không tìm thấy phân cảnh nào trong {scenes_dir}.")
+        sys.exit(1)
 
     success_count = 0
     for s_name in target_scenes:
@@ -715,9 +764,11 @@ def main():
         if segment_scene(s_dir, proj_dir, force=args.force):
             success_count += 1
 
-    print("\n" + "=" * 60)
-    print(f"🎉 HOÀN TẤT PHÂN VÙNG AMSS CHO {success_count}/{len(target_scenes)} SCENES!")
-    print("=" * 60)
+    print("\n" + "=" * 68)
+    print(f"🎉 HOÀN TẤT PHÂN VÙNG AMSS CHO {success_count}/{len(target_scenes)} PHÂN CẢNH!")
+    print("=" * 68)
+    if success_count < len(target_scenes):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

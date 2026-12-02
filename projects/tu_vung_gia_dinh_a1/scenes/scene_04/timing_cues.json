@@ -1,0 +1,61 @@
+{
+  "totalDurationMs": 24870,
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 200,
+      "endMs": 1650,
+      "durationMs": 1450,
+      "text": "Tiếp theo là ông bà."
+    },
+    {
+      "index": 2,
+      "startMs": 2150,
+      "endMs": 3900,
+      "durationMs": 1750,
+      "text": "GRANDFATHER nghĩa là ông."
+    },
+    {
+      "index": 3,
+      "startMs": 4350,
+      "endMs": 5400,
+      "durationMs": 1050,
+      "text": "GRANDFATHER."
+    },
+    {
+      "index": 4,
+      "startMs": 5900,
+      "endMs": 7750,
+      "durationMs": 1850,
+      "text": "GRANDMOTHER nghĩa là bà."
+    },
+    {
+      "index": 5,
+      "startMs": 8200,
+      "endMs": 9350,
+      "durationMs": 1150,
+      "text": "GRANDMOTHER."
+    },
+    {
+      "index": 6,
+      "startMs": 9800,
+      "endMs": 12750,
+      "durationMs": 2950,
+      "text": "Hãy chú ý hai từ đều bắt đầu bằng GRAND."
+    },
+    {
+      "index": 7,
+      "startMs": 13150,
+      "endMs": 17900,
+      "durationMs": 4750,
+      "text": "Khi gọi chung ông và bà, chúng ta dùng GRANDPARENTS, nghĩa là ông bà."
+    },
+    {
+      "index": 8,
+      "startMs": 18400,
+      "endMs": 24700,
+      "durationMs": 6300,
+      "text": "GRANDFATHER là ông, GRANDMOTHER là bà, còn GRANDPARENTS là cả ông bà."
+    }
+  ]
+}

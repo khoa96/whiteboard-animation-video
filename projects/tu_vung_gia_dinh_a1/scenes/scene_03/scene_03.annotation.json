@@ -1,0 +1,143 @@
+{
+  "sceneId": "scene_03",
+  "imagePath": "scene_03.png",
+  "sceneDurationMs": 21360,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "elements": [
+    {
+      "id": "el-01-el-01-title",
+      "sequence": 1,
+      "label": "Scene title: BROTHER & SISTER",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 393,
+        "y": 35,
+        "width": 979,
+        "height": 109
+      },
+      "reveal": {
+        "startMs": 240,
+        "durationMs": 1810,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-02-el-02-brother-illustration",
+      "sequence": 2,
+      "label": "Boy child illustration (waving)",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 408,
+        "y": 181,
+        "width": 259,
+        "height": 432
+      },
+      "reveal": {
+        "startMs": 2720,
+        "durationMs": 1215,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-03-el-03-brother-text",
+      "sequence": 3,
+      "label": "Text: brother / anh/em trai",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 306,
+        "y": 623,
+        "width": 438,
+        "height": 216
+      },
+      "reveal": {
+        "startMs": 3935,
+        "durationMs": 1215,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-04-el-04-sister-illustration",
+      "sequence": 4,
+      "label": "Girl child illustration (waving)",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 1132,
+        "y": 193,
+        "width": 282,
+        "height": 421
+      },
+      "reveal": {
+        "startMs": 5820,
+        "durationMs": 2320,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-05-el-05-sister-text",
+      "sequence": 5,
+      "label": "Text: sister / chị/em gái",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 1076,
+        "y": 624,
+        "width": 390,
+        "height": 240
+      },
+      "reveal": {
+        "startMs": 8140,
+        "durationMs": 2320,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-06-el-06-accent-sparkle",
+      "sequence": 6,
+      "label": "Center accent sparks between figures",
+      "elementType": "accent",
+      "type": "accent",
+      "colorMode": "auto",
+      "action": "highlight",
+      "region": {
+        "x": 851,
+        "y": 431,
+        "width": 54,
+        "height": 42
+      },
+      "reveal": {
+        "startMs": 11000,
+        "durationMs": 3280,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    }
+  ]
+}

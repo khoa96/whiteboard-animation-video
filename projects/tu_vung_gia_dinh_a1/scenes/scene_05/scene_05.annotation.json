@@ -1,0 +1,231 @@
+{
+  "sceneId": "scene_05",
+  "imagePath": "scene_05.png",
+  "sceneDurationMs": 44210,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "elements": [
+    {
+      "id": "el-01-el-01-title",
+      "sequence": 1,
+      "label": "WHO IS SHE? text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 322,
+        "y": 111,
+        "width": 579,
+        "height": 91
+      },
+      "reveal": {
+        "startMs": 1450,
+        "durationMs": 1800,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-02-el-02-illustration",
+      "sequence": 2,
+      "label": "Mother portrait",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 987,
+        "y": 36,
+        "width": 194,
+        "height": 241
+      },
+      "reveal": {
+        "startMs": 3250,
+        "durationMs": 1800,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-03-el-03-option-mother",
+      "sequence": 3,
+      "label": "mother text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 517,
+        "y": 298,
+        "width": 269,
+        "height": 75
+      },
+      "reveal": {
+        "startMs": 5150,
+        "durationMs": 950,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-04-el-04-option-sister",
+      "sequence": 4,
+      "label": "sister text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 992,
+        "y": 298,
+        "width": 218,
+        "height": 75
+      },
+      "reveal": {
+        "startMs": 6100,
+        "durationMs": 950,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-05-el-05-answer-reveal",
+      "sequence": 5,
+      "label": "Checkmark",
+      "elementType": "accent",
+      "type": "accent",
+      "colorMode": "auto",
+      "action": "highlight",
+      "region": {
+        "x": 413,
+        "y": 289,
+        "width": 87,
+        "height": 90
+      },
+      "reveal": {
+        "startMs": 10400,
+        "durationMs": 1500,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-06-el-06-pattern",
+      "sequence": 6,
+      "label": "This is my + family word. text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 317,
+        "y": 438,
+        "width": 899,
+        "height": 111
+      },
+      "reveal": {
+        "startMs": 15500,
+        "durationMs": 3800,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-07-el-07-example-father",
+      "sequence": 7,
+      "label": "This is my father. text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 317,
+        "y": 584,
+        "width": 637,
+        "height": 107
+      },
+      "reveal": {
+        "startMs": 22350,
+        "durationMs": 1000,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-08-el-08-illustration-father",
+      "sequence": 8,
+      "label": "Father portrait",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 993,
+        "y": 549,
+        "width": 129,
+        "height": 161
+      },
+      "reveal": {
+        "startMs": 23350,
+        "durationMs": 1000,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-09-el-09-example-grandmother",
+      "sequence": 9,
+      "label": "This is my grandmother. text",
+      "elementType": "text",
+      "type": "text",
+      "colorMode": "auto",
+      "action": "write_text",
+      "region": {
+        "x": 317,
+        "y": 721,
+        "width": 872,
+        "height": 110
+      },
+      "reveal": {
+        "startMs": 26500,
+        "durationMs": 1200,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    },
+    {
+      "id": "el-10-el-10-illustration-grandmother",
+      "sequence": 10,
+      "label": "Grandmother portrait",
+      "elementType": "illustration",
+      "type": "illustration",
+      "colorMode": "auto",
+      "action": "draw_new",
+      "region": {
+        "x": 1223,
+        "y": 663,
+        "width": 135,
+        "height": 201
+      },
+      "reveal": {
+        "startMs": 27700,
+        "durationMs": 1200,
+        "drawingStyle": "stroke",
+        "colorStroke": true,
+        "strokeWidth": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "totalDurationMs": 27810,
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 200,
+      "endMs": 3240,
+      "durationMs": 3040,
+      "text": "Đầu tiên là FATHER, nghĩa là bố."
+    },
+    {
+      "index": 2,
+      "startMs": 3660,
+      "endMs": 6620,
+      "durationMs": 2960,
+      "text": "FATHER. Đây là người bố trong gia đình."
+    },
+    {
+      "index": 3,
+      "startMs": 7180,
+      "endMs": 10320,
+      "durationMs": 3140,
+      "text": "Tiếp theo là MOTHER, nghĩa là mẹ."
+    },
+    {
+      "index": 4,
+      "startMs": 10840,
+      "endMs": 14100,
+      "durationMs": 3260,
+      "text": "MOTHER. Hãy đọc lại một lần nữa nhé!"
+    },
+    {
+      "index": 5,
+      "startMs": 14700,
+      "endMs": 18260,
+      "durationMs": 3560,
+      "text": "Khi nói cả bố và mẹ, chúng ta dùng từ PARENTS."
+    },
+    {
+      "index": 6,
+      "startMs": 18680,
+      "endMs": 20840,
+      "durationMs": 2160,
+      "text": "PARENTS có nghĩa là bố mẹ."
+    },
+    {
+      "index": 7,
+      "startMs": 21400,
+      "endMs": 24800,
+      "durationMs": 3400,
+      "text": "FATHER và MOTHER là hai thành viên riêng lẻ."
+    },
+    {
+      "index": 8,
+      "startMs": 25040,
+      "endMs": 27760,
+      "durationMs": 2720,
+      "text": "Còn PARENTS là cách gọi chung cả hai người."
+    }
+  ]
+}
