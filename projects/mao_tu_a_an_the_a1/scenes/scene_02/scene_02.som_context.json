@@ -1,0 +1,404 @@
+{
+  "sceneId": "scene_02",
+  "sceneDurationMs": 17110,
+  "storyboardContext": "STORYBOARD / SCENE SPECIFICATION (storyboard.md):\nSCENE 02] — Cách dùng `THE` (`images/scene_02.png`, 00:20 – 00:40)\n\n| Thứ tự vẽ | Câu thoại `#` | Từ khóa kích hoạt | Chi tiết vẽ trên bảng | Chữ hiển thị chính xác | Loại đối tượng (`role`) |\n| :---: | :---: | :--- | :--- | :--- | :---: |\n| 1 | `#5` | `\"Còn THE thì sao?\"` | Tiêu đề chính trên cùng | `THE` | `title` |\n| 2 | `#5` | `\"vật đã xác định\"` | Phụ đề tiếng Việt dưới tiêu đề | `Đã xác định` | `text` |\n| 3 | `#6` | `\"Lần đầu nhắc tới\"` | Hình minh họa chú chó bên trái | — | `illustration` |\n| 4 | `#6` | `\"I see a dog\"` | Câu ví dụ lần đầu bên trái | `I see a dog.` | `text` |\n| 5 | `#6` | `\"một chú chó\"` | Nhãn chú thích nhỏ bên trái | `Lần đầu (chưa rõ)` | `text` |\n| 6 | `#7` | `\"Nhắc lại lần hai\"` | Mũi tên xanh ngang chỉ từ trái sang phải | `→` | `arrow` |\n| 7 | `#7` | `\"ta dùng THE\"` | Hình minh họa chú chó vui vẻ bên phải | — | `illustration` |\n| 8 | `#7` | `\"The dog is cute\"` | Câu ví dụ nhắc lại bên phải | `The dog is cute.` | `text` |\n| 9 | `#7` | `\"The dog is cute\"` | Gạch chân cam bên dưới từ `The` | — | `underline` |\n| 10 | `#7` | `\"Nhắc lại lần hai\"` | Nhãn chú thích nhỏ bên phải | `Nhắc lại (đã rõ)` | `text` |\n| 11 | `#8` | `\"vật duy nhất\"` | Hình minh họa mặt trời phía dưới | — | `illustration` |\n| 12 | `#8` | `\"the sun\"` | Cụm ví dụ vật duy nhất | `the sun` | `text` |\n| 13 | `#8` | `\"mặt trời\"` | Nghĩa tiếng Việt + ghi chú duy nhất | `mặt trời (duy nhất)` | `text` |\n\n---\n\n\nBRIEF SCENE MATRIX ROW:\n| **`SCENE 02`** | `00:20 – 00:40` | ~20s | `images/scene_02.png` | Giảng giải **`THE`** (Đã xác định & Duy nhất) | Tiêu đề `THE` (`Đã xác định`). Bố cục 2 tầng rõ ràng:<br>• **Tầng trên (trái → phải):** hình chú chó + `I see a dog.` (`Lần đầu (chưa rõ)`) → mũi tên xanh `→` → hình chú chó vui vẻ + `The dog is cute.` (gạch chân cam dưới `The`, nhãn `Nhắc lại (đã rõ)`)<br>• **Tầng dưới (giữa):** hình mặt trời + `the sun` / `mặt trời (duy nhất)` | Chuyển sang `the`; minh họa chuyển biến từ `a dog` (lần đầu) sang `the dog` (nhắc lại); bổ sung vật duy nhất `the sun`. |",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 120,
+      "endMs": 1280,
+      "durationMs": 1160,
+      "text": "Còn THE thì sao?"
+    },
+    {
+      "index": 2,
+      "startMs": 1420,
+      "endMs": 3750,
+      "durationMs": 2330,
+      "text": "THE dùng cho vật đã xác định."
+    },
+    {
+      "index": 3,
+      "startMs": 3950,
+      "endMs": 8500,
+      "durationMs": 4550,
+      "text": "Lần đầu nhắc tới, ta nói: I see a dog — một chú chó."
+    },
+    {
+      "index": 4,
+      "startMs": 8750,
+      "endMs": 12620,
+      "durationMs": 3870,
+      "text": "Nhắc lại lần hai, ta dùng THE: The dog is cute."
+    },
+    {
+      "index": 5,
+      "startMs": 12850,
+      "endMs": 17350,
+      "durationMs": 4500,
+      "text": "THE cũng dùng cho vật duy nhất, như the sun — mặt trời."
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 330,
+        "y": 89,
+        "width": 201,
+        "height": 257
+      },
+      "skeletonLengthPx": 1673.0
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "title",
+      "colorClass": "black",
+      "region": {
+        "x": 806,
+        "y": 37,
+        "width": 252,
+        "height": 110
+      },
+      "skeletonLengthPx": 758.9
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1314,
+        "y": 86,
+        "width": 231,
+        "height": 260
+      },
+      "skeletonLengthPx": 1785.0
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "title",
+      "colorClass": "teal",
+      "region": {
+        "x": 709,
+        "y": 167,
+        "width": 445,
+        "height": 96
+      },
+      "skeletonLengthPx": 1358.9
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 1545,
+        "y": 233,
+        "width": 26,
+        "height": 38
+      },
+      "skeletonLengthPx": 58.3
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 199,
+        "y": 358,
+        "width": 206,
+        "height": 79
+      },
+      "skeletonLengthPx": 566.9
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 507,
+        "y": 354,
+        "width": 165,
+        "height": 114
+      },
+      "skeletonLengthPx": 525.1
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 1133,
+        "y": 354,
+        "width": 626,
+        "height": 112
+      },
+      "skeletonLengthPx": 1621.6
+    },
+    {
+      "candidateId": "C09",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 429,
+        "y": 381,
+        "width": 54,
+        "height": 57
+      },
+      "skeletonLengthPx": 152.4
+    },
+    {
+      "candidateId": "C10",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 853,
+        "y": 372,
+        "width": 158,
+        "height": 65
+      },
+      "skeletonLengthPx": 249.5
+    },
+    {
+      "candidateId": "C11",
+      "preliminaryType": "text",
+      "colorClass": "orange",
+      "region": {
+        "x": 1130,
+        "y": 438,
+        "width": 165,
+        "height": 24
+      },
+      "skeletonLengthPx": 206.9
+    },
+    {
+      "candidateId": "C12",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 160,
+        "y": 468,
+        "width": 552,
+        "height": 83
+      },
+      "skeletonLengthPx": 1616.7
+    },
+    {
+      "candidateId": "C13",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 1190,
+        "y": 466,
+        "width": 493,
+        "height": 92
+      },
+      "skeletonLengthPx": 1509.3
+    },
+    {
+      "candidateId": "C14",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 626,
+        "y": 623,
+        "width": 45,
+        "height": 44
+      },
+      "skeletonLengthPx": 57.8
+    },
+    {
+      "candidateId": "C15",
+      "preliminaryType": "text",
+      "colorClass": "orange",
+      "region": {
+        "x": 671,
+        "y": 585,
+        "width": 109,
+        "height": 61
+      },
+      "skeletonLengthPx": 145.8
+    },
+    {
+      "candidateId": "C16",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 781,
+        "y": 622,
+        "width": 45,
+        "height": 45
+      },
+      "skeletonLengthPx": 58.6
+    },
+    {
+      "candidateId": "C17",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 589,
+        "y": 710,
+        "width": 54,
+        "height": 24
+      },
+      "skeletonLengthPx": 44.2
+    },
+    {
+      "candidateId": "C18",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 609,
+        "y": 667,
+        "width": 41,
+        "height": 30
+      },
+      "skeletonLengthPx": 47.9
+    },
+    {
+      "candidateId": "C19",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 643,
+        "y": 638,
+        "width": 166,
+        "height": 167
+      },
+      "skeletonLengthPx": 256.2
+    },
+    {
+      "candidateId": "C20",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 802,
+        "y": 667,
+        "width": 41,
+        "height": 30
+      },
+      "skeletonLengthPx": 47.9
+    },
+    {
+      "candidateId": "C21",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 809,
+        "y": 710,
+        "width": 54,
+        "height": 24
+      },
+      "skeletonLengthPx": 44.0
+    },
+    {
+      "candidateId": "C22",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 915,
+        "y": 637,
+        "width": 354,
+        "height": 99
+      },
+      "skeletonLengthPx": 983.6
+    },
+    {
+      "candidateId": "C23",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 609,
+        "y": 746,
+        "width": 42,
+        "height": 30
+      },
+      "skeletonLengthPx": 48.5
+    },
+    {
+      "candidateId": "C24",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 626,
+        "y": 776,
+        "width": 45,
+        "height": 45
+      },
+      "skeletonLengthPx": 58.3
+    },
+    {
+      "candidateId": "C25",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 671,
+        "y": 797,
+        "width": 30,
+        "height": 42
+      },
+      "skeletonLengthPx": 48.3
+    },
+    {
+      "candidateId": "C26",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 714,
+        "y": 805,
+        "width": 24,
+        "height": 53
+      },
+      "skeletonLengthPx": 48.9
+    },
+    {
+      "candidateId": "C27",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 751,
+        "y": 797,
+        "width": 30,
+        "height": 41
+      },
+      "skeletonLengthPx": 47.3
+    },
+    {
+      "candidateId": "C28",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 781,
+        "y": 776,
+        "width": 45,
+        "height": 45
+      },
+      "skeletonLengthPx": 57.8
+    },
+    {
+      "candidateId": "C29",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 802,
+        "y": 746,
+        "width": 41,
+        "height": 30
+      },
+      "skeletonLengthPx": 47.4
+    },
+    {
+      "candidateId": "C30",
+      "preliminaryType": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 893,
+        "y": 750,
+        "width": 599,
+        "height": 102
+      },
+      "skeletonLengthPx": 1800.7
+    }
+  ]
+}

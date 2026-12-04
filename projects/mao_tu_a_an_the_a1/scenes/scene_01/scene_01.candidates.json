@@ -1,0 +1,974 @@
+{
+  "sceneId": "scene_01",
+  "imagePath": "scene_01.png",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "totalConnectedComponents": 87,
+  "inkCoveragePercent": 100.0,
+  "safeZoneViolations": 0,
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "title",
+      "suggestedRole": "title",
+      "colorClass": "black",
+      "region": {
+        "x": 684,
+        "y": 37,
+        "width": 401,
+        "height": 106
+      },
+      "ccIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subRegions": [
+        {
+          "x": 685,
+          "y": 38,
+          "width": 84,
+          "height": 103
+        },
+        {
+          "x": 804,
+          "y": 39,
+          "width": 81,
+          "height": 103
+        },
+        {
+          "x": 918,
+          "y": 38,
+          "width": 84,
+          "height": 104
+        },
+        {
+          "x": 1006,
+          "y": 39,
+          "width": 78,
+          "height": 102
+        }
+      ],
+      "inkAreaPx": 14889,
+      "skeletonLengthPx": 1160.2,
+      "centroid": [
+        884.5,
+        90.0
+      ]
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "title",
+      "suggestedRole": "title",
+      "colorClass": "teal",
+      "region": {
+        "x": 649,
+        "y": 153,
+        "width": 474,
+        "height": 96
+      },
+      "ccIds": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "subRegions": [
+        {
+          "x": 960,
+          "y": 154,
+          "width": 43,
+          "height": 32
+        },
+        {
+          "x": 914,
+          "y": 163,
+          "width": 42,
+          "height": 65
+        },
+        {
+          "x": 1046,
+          "y": 163,
+          "width": 39,
+          "height": 65
+        },
+        {
+          "x": 714,
+          "y": 164,
+          "width": 31,
+          "height": 22
+        },
+        {
+          "x": 847,
+          "y": 164,
+          "width": 23,
+          "height": 21
+        },
+        {
+          "x": 1088,
+          "y": 164,
+          "width": 22,
+          "height": 21
+        },
+        {
+          "x": 650,
+          "y": 167,
+          "width": 59,
+          "height": 61
+        },
+        {
+          "x": 876,
+          "y": 167,
+          "width": 18,
+          "height": 18
+        },
+        {
+          "x": 746,
+          "y": 169,
+          "width": 35,
+          "height": 59
+        },
+        {
+          "x": 993,
+          "y": 168,
+          "width": 35,
+          "height": 60
+        },
+        {
+          "x": 709,
+          "y": 183,
+          "width": 41,
+          "height": 59
+        },
+        {
+          "x": 797,
+          "y": 183,
+          "width": 80,
+          "height": 45
+        },
+        {
+          "x": 876,
+          "y": 183,
+          "width": 16,
+          "height": 45
+        },
+        {
+          "x": 953,
+          "y": 183,
+          "width": 44,
+          "height": 45
+        },
+        {
+          "x": 1080,
+          "y": 183,
+          "width": 42,
+          "height": 65
+        }
+      ],
+      "inkAreaPx": 13008,
+      "skeletonLengthPx": 1362.5,
+      "centroid": [
+        886.0,
+        201.0
+      ]
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 461,
+        "y": 256,
+        "width": 74,
+        "height": 77
+      },
+      "ccIds": [
+        20
+      ],
+      "subRegions": [
+        {
+          "x": 461,
+          "y": 256,
+          "width": 74,
+          "height": 77
+        }
+      ],
+      "inkAreaPx": 2940,
+      "skeletonLengthPx": 219.9,
+      "centroid": [
+        498.0,
+        294.5
+      ]
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 1204,
+        "y": 256,
+        "width": 143,
+        "height": 78
+      },
+      "ccIds": [
+        21,
+        22
+      ],
+      "subRegions": [
+        {
+          "x": 1205,
+          "y": 257,
+          "width": 72,
+          "height": 76
+        },
+        {
+          "x": 1279,
+          "y": 257,
+          "width": 67,
+          "height": 75
+        }
+      ],
+      "inkAreaPx": 5614,
+      "skeletonLengthPx": 419.8,
+      "centroid": [
+        1275.5,
+        295.0
+      ]
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "orange",
+      "region": {
+        "x": 432,
+        "y": 339,
+        "width": 132,
+        "height": 28
+      },
+      "ccIds": [
+        23
+      ],
+      "subRegions": [
+        {
+          "x": 432,
+          "y": 339,
+          "width": 132,
+          "height": 28
+        }
+      ],
+      "inkAreaPx": 1974,
+      "skeletonLengthPx": 147.6,
+      "centroid": [
+        498.0,
+        353.0
+      ]
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "orange",
+      "region": {
+        "x": 1190,
+        "y": 339,
+        "width": 173,
+        "height": 28
+      },
+      "ccIds": [
+        24
+      ],
+      "subRegions": [
+        {
+          "x": 1190,
+          "y": 339,
+          "width": 173,
+          "height": 28
+        }
+      ],
+      "inkAreaPx": 2639,
+      "skeletonLengthPx": 197.4,
+      "centroid": [
+        1276.5,
+        353.0
+      ]
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 301,
+        "y": 375,
+        "width": 389,
+        "height": 82
+      },
+      "ccIds": [
+        25,
+        26,
+        27,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        49
+      ],
+      "subRegions": [
+        {
+          "x": 364,
+          "y": 377,
+          "width": 29,
+          "height": 20
+        },
+        {
+          "x": 506,
+          "y": 376,
+          "width": 36,
+          "height": 60
+        },
+        {
+          "x": 602,
+          "y": 377,
+          "width": 29,
+          "height": 20
+        },
+        {
+          "x": 302,
+          "y": 391,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "x": 358,
+          "y": 395,
+          "width": 40,
+          "height": 41
+        },
+        {
+          "x": 396,
+          "y": 395,
+          "width": 55,
+          "height": 41
+        },
+        {
+          "x": 470,
+          "y": 395,
+          "width": 37,
+          "height": 61
+        },
+        {
+          "x": 542,
+          "y": 395,
+          "width": 38,
+          "height": 41
+        },
+        {
+          "x": 596,
+          "y": 395,
+          "width": 40,
+          "height": 41
+        },
+        {
+          "x": 635,
+          "y": 395,
+          "width": 54,
+          "height": 41
+        },
+        {
+          "x": 553,
+          "y": 434,
+          "width": 15,
+          "height": 15
+        }
+      ],
+      "inkAreaPx": 7809,
+      "skeletonLengthPx": 1031.3,
+      "centroid": [
+        495.5,
+        416.0
+      ]
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 1027,
+        "y": 376,
+        "width": 494,
+        "height": 81
+      },
+      "ccIds": [
+        28,
+        29,
+        30,
+        32,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "subRegions": [
+        {
+          "x": 1090,
+          "y": 377,
+          "width": 30,
+          "height": 20
+        },
+        {
+          "x": 1341,
+          "y": 377,
+          "width": 30,
+          "height": 20
+        },
+        {
+          "x": 1434,
+          "y": 377,
+          "width": 29,
+          "height": 20
+        },
+        {
+          "x": 1028,
+          "y": 391,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "x": 1084,
+          "y": 395,
+          "width": 40,
+          "height": 41
+        },
+        {
+          "x": 1123,
+          "y": 395,
+          "width": 54,
+          "height": 41
+        },
+        {
+          "x": 1196,
+          "y": 395,
+          "width": 36,
+          "height": 41
+        },
+        {
+          "x": 1231,
+          "y": 395,
+          "width": 37,
+          "height": 61
+        },
+        {
+          "x": 1269,
+          "y": 395,
+          "width": 37,
+          "height": 41
+        },
+        {
+          "x": 1301,
+          "y": 395,
+          "width": 39,
+          "height": 60
+        },
+        {
+          "x": 1337,
+          "y": 395,
+          "width": 38,
+          "height": 41
+        },
+        {
+          "x": 1373,
+          "y": 395,
+          "width": 37,
+          "height": 41
+        },
+        {
+          "x": 1427,
+          "y": 395,
+          "width": 41,
+          "height": 41
+        },
+        {
+          "x": 1466,
+          "y": 395,
+          "width": 54,
+          "height": 41
+        }
+      ],
+      "inkAreaPx": 10462,
+      "skeletonLengthPx": 1337.9,
+      "centroid": [
+        1274.0,
+        416.5
+      ]
+    },
+    {
+      "candidateId": "C09",
+      "preliminaryType": "illustration",
+      "suggestedRole": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 368,
+        "y": 469,
+        "width": 272,
+        "height": 194
+      },
+      "ccIds": [
+        51
+      ],
+      "subRegions": [
+        {
+          "x": 368,
+          "y": 469,
+          "width": 272,
+          "height": 194
+        }
+      ],
+      "inkAreaPx": 27666,
+      "skeletonLengthPx": 397.6,
+      "centroid": [
+        504.0,
+        566.0
+      ]
+    },
+    {
+      "candidateId": "C10",
+      "preliminaryType": "illustration",
+      "suggestedRole": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1188,
+        "y": 464,
+        "width": 178,
+        "height": 204
+      },
+      "ccIds": [
+        50
+      ],
+      "subRegions": [
+        {
+          "x": 1188,
+          "y": 464,
+          "width": 178,
+          "height": 204
+        }
+      ],
+      "inkAreaPx": 24256,
+      "skeletonLengthPx": 330.4,
+      "centroid": [
+        1277.0,
+        566.0
+      ]
+    },
+    {
+      "candidateId": "C11",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 371,
+        "y": 700,
+        "width": 53,
+        "height": 55
+      },
+      "ccIds": [
+        55
+      ],
+      "subRegions": [
+        {
+          "x": 371,
+          "y": 700,
+          "width": 53,
+          "height": 55
+        }
+      ],
+      "inkAreaPx": 1443,
+      "skeletonLengthPx": 142.5,
+      "centroid": [
+        397.5,
+        727.5
+      ]
+    },
+    {
+      "candidateId": "C12",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 448,
+        "y": 675,
+        "width": 190,
+        "height": 80
+      },
+      "ccIds": [
+        52,
+        53,
+        56,
+        57
+      ],
+      "subRegions": [
+        {
+          "x": 449,
+          "y": 676,
+          "width": 47,
+          "height": 78
+        },
+        {
+          "x": 592,
+          "y": 677,
+          "width": 45,
+          "height": 77
+        },
+        {
+          "x": 495,
+          "y": 701,
+          "width": 48,
+          "height": 53
+        },
+        {
+          "x": 542,
+          "y": 701,
+          "width": 48,
+          "height": 53
+        }
+      ],
+      "inkAreaPx": 5747,
+      "skeletonLengthPx": 542.7,
+      "centroid": [
+        543.0,
+        715.0
+      ]
+    },
+    {
+      "candidateId": "C13",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 1108,
+        "y": 700,
+        "width": 101,
+        "height": 55
+      },
+      "ccIds": [
+        58,
+        59
+      ],
+      "subRegions": [
+        {
+          "x": 1109,
+          "y": 701,
+          "width": 52,
+          "height": 53
+        },
+        {
+          "x": 1161,
+          "y": 701,
+          "width": 47,
+          "height": 53
+        }
+      ],
+      "inkAreaPx": 2778,
+      "skeletonLengthPx": 282.2,
+      "centroid": [
+        1158.5,
+        727.5
+      ]
+    },
+    {
+      "candidateId": "C14",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 1232,
+        "y": 675,
+        "width": 214,
+        "height": 103
+      },
+      "ccIds": [
+        54,
+        60,
+        61,
+        62,
+        63
+      ],
+      "subRegions": [
+        {
+          "x": 1379,
+          "y": 676,
+          "width": 17,
+          "height": 78
+        },
+        {
+          "x": 1233,
+          "y": 701,
+          "width": 50,
+          "height": 53
+        },
+        {
+          "x": 1398,
+          "y": 701,
+          "width": 47,
+          "height": 53
+        },
+        {
+          "x": 1284,
+          "y": 702,
+          "width": 46,
+          "height": 77
+        },
+        {
+          "x": 1331,
+          "y": 702,
+          "width": 47,
+          "height": 77
+        }
+      ],
+      "inkAreaPx": 6888,
+      "skeletonLengthPx": 681.4,
+      "centroid": [
+        1339.0,
+        726.5
+      ]
+    },
+    {
+      "candidateId": "C15",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 260,
+        "y": 769,
+        "width": 488,
+        "height": 95
+      },
+      "ccIds": [
+        64,
+        65,
+        67,
+        68,
+        71,
+        74,
+        75,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "subRegions": [
+        {
+          "x": 515,
+          "y": 770,
+          "width": 38,
+          "height": 32
+        },
+        {
+          "x": 709,
+          "y": 779,
+          "width": 38,
+          "height": 64
+        },
+        {
+          "x": 321,
+          "y": 781,
+          "width": 30,
+          "height": 21
+        },
+        {
+          "x": 603,
+          "y": 781,
+          "width": 75,
+          "height": 62
+        },
+        {
+          "x": 351,
+          "y": 786,
+          "width": 34,
+          "height": 57
+        },
+        {
+          "x": 548,
+          "y": 799,
+          "width": 38,
+          "height": 44
+        },
+        {
+          "x": 674,
+          "y": 799,
+          "width": 37,
+          "height": 44
+        },
+        {
+          "x": 261,
+          "y": 800,
+          "width": 56,
+          "height": 43
+        },
+        {
+          "x": 316,
+          "y": 800,
+          "width": 38,
+          "height": 56
+        },
+        {
+          "x": 400,
+          "y": 800,
+          "width": 39,
+          "height": 63
+        },
+        {
+          "x": 439,
+          "y": 800,
+          "width": 39,
+          "height": 43
+        },
+        {
+          "x": 473,
+          "y": 800,
+          "width": 40,
+          "height": 63
+        },
+        {
+          "x": 510,
+          "y": 800,
+          "width": 39,
+          "height": 43
+        }
+      ],
+      "inkAreaPx": 12679,
+      "skeletonLengthPx": 1454.7,
+      "centroid": [
+        504.0,
+        816.5
+      ]
+    },
+    {
+      "candidateId": "C16",
+      "preliminaryType": "text",
+      "suggestedRole": "text",
+      "colorClass": "teal",
+      "region": {
+        "x": 1087,
+        "y": 778,
+        "width": 381,
+        "height": 86
+      },
+      "ccIds": [
+        66,
+        69,
+        70,
+        72,
+        73,
+        76,
+        77,
+        78,
+        79,
+        86,
+        87
+      ],
+      "subRegions": [
+        {
+          "x": 1303,
+          "y": 778,
+          "width": 41,
+          "height": 65
+        },
+        {
+          "x": 1402,
+          "y": 780,
+          "width": 23,
+          "height": 22
+        },
+        {
+          "x": 1148,
+          "y": 782,
+          "width": 30,
+          "height": 20
+        },
+        {
+          "x": 1178,
+          "y": 786,
+          "width": 34,
+          "height": 57
+        },
+        {
+          "x": 1359,
+          "y": 786,
+          "width": 34,
+          "height": 57
+        },
+        {
+          "x": 1143,
+          "y": 799,
+          "width": 40,
+          "height": 57
+        },
+        {
+          "x": 1228,
+          "y": 799,
+          "width": 39,
+          "height": 64
+        },
+        {
+          "x": 1389,
+          "y": 799,
+          "width": 42,
+          "height": 44
+        },
+        {
+          "x": 1428,
+          "y": 799,
+          "width": 39,
+          "height": 44
+        },
+        {
+          "x": 1088,
+          "y": 800,
+          "width": 56,
+          "height": 43
+        },
+        {
+          "x": 1267,
+          "y": 800,
+          "width": 38,
+          "height": 43
+        }
+      ],
+      "inkAreaPx": 9653,
+      "skeletonLengthPx": 1104.4,
+      "centroid": [
+        1277.5,
+        821.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "elements": [
+    {
+      "sources": ["C01"],
+      "label": "SUMMARY",
+      "role": "title",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C02"],
+      "label": "Tổng kết: A, AN, THE",
+      "role": "text",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C03"],
+      "label": "Khung viền bo góc lớn bên ngoài",
+      "role": "container",
+      "cue_index": 1
+    },
+    {
+      "sources": ["C04"],
+      "label": "A",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C07"],
+      "label": "+ âm phụ âm",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C11"],
+      "label": "Icon quyển sách",
+      "role": "illustration",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C16"],
+      "label": "a (trong a book)",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C13"],
+      "label": "book (trong a book)",
+      "role": "text",
+      "cue_index": 2
+    },
+    {
+      "sources": ["C05"],
+      "label": "AN",
+      "role": "text",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C08"],
+      "label": "+ âm nguyên âm",
+      "role": "text",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C12"],
+      "label": "Icon quả táo",
+      "role": "illustration",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C17"],
+      "label": "an (trong an apple)",
+      "role": "text",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C14"],
+      "label": "apple (trong an apple)",
+      "role": "text",
+      "cue_index": 3
+    },
+    {
+      "sources": ["C06"],
+      "label": "THE",
+      "role": "text",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C09"],
+      "label": "đã xác định",
+      "role": "text",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C10"],
+      "label": "Icon mặt trời và tia nắng",
+      "role": "illustration",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C15"],
+      "label": "the (trong the sun)",
+      "role": "text",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C18"],
+      "label": "sun (trong the sun)",
+      "role": "text",
+      "cue_index": 4
+    },
+    {
+      "sources": ["C19"],
+      "label": "A / AN = bất kỳ",
+      "role": "text",
+      "cue_index": 5
+    },
+    {
+      "sources": ["C21", "C22"],
+      "label": "Gạch chân cam dưới bất kỳ",
+      "role": "underline",
+      "cue_index": 5
+    },
+    {
+      "sources": ["C20"],
+      "label": "THE = đã xác định",
+      "role": "text",
+      "cue_index": 5
+    },
+    {
+      "sources": ["C23"],
+      "label": "Gạch chân cam dưới đã xác định",
+      "role": "underline",
+      "cue_index": 5
+    }
+  ]
+}

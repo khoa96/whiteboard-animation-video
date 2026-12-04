@@ -1,0 +1,320 @@
+{
+  "sceneId": "scene_03",
+  "sceneDurationMs": 21170,
+  "storyboardContext": "STORYBOARD / SCENE SPECIFICATION (storyboard.md):\nSCENE 03] — Scene Tổng Kết `SUMMARY` (`images/scene_03.png`, 00:40 – 01:00)\n\n> Lưu ý 2-Phase Container Rule: Vẽ khung viền chữ nhật bo góc rỗng trước (`container`) ngay ở câu mở đầu `#9`, sau đó mới lần lượt vẽ từng cột `A` → `AN` → `THE` và chốt mẹo nhớ ở câu cuối `#13`.\n\n| Thứ tự vẽ | Câu thoại `#` | Từ khóa kích hoạt | Chi tiết vẽ trên bảng | Chữ hiển thị chính xác | Loại đối tượng (`role`) |\n| :---: | :---: | :--- | :--- | :--- | :---: |\n| 1 | `#9` | `\"Cùng tổng kết nhanh\"` | Tiêu đề chính trên cùng | `SUMMARY` | `title` |\n| 2 | `#9` | `\"cả ba mạo từ\"` | Phụ đề tiếng Việt dưới tiêu đề | `Tổng kết: A, AN, THE` | `text` |\n| 3 | `#9` | `\"ngay sau đây\"` | Khung viền chữ nhật bo góc rỗng lớn | — | `container` |\n| 4 | `#10` | `\"Một là A\"` | Tiêu đề cột 1 | `A` | `text` |\n| 5 | `#10` | `\"đi với âm phụ âm\"` | Quy tắc cột 1 | `+ âm phụ âm` | `text` |\n| 6 | `#10` | `\"như a book\"` | Icon quyển sách cột 1 | — | `illustration` |\n| 7 | `#10` | `\"a book\"` | Ví dụ cột 1 | `a book` | `text` |\n| 8 | `#11` | `\"Hai là AN\"` | Tiêu đề cột 2 | `AN` | `text` |\n| 9 | `#11` | `\"đi với âm nguyên âm\"` | Quy tắc cột 2 | `+ âm nguyên âm` | `text` |\n| 10 | `#11` | `\"như an apple\"` | Icon quả táo cột 2 | — | `illustration` |\n| 11 | `#11` | `\"an apple\"` | Ví dụ cột 2 | `an apple` | `text` |\n| 12 | `#12` | `\"Ba là THE\"` | Tiêu đề cột 3 | `THE` | `text` |\n| 13 | `#12` | `\"vật đã rõ hoặc duy nhất\"` | Quy tắc cột 3 | `đã xác định` | `text` |\n| 14 | `#12` | `\"như the sun\"` | Icon mặt trời cột 3 | — | `illustration` |\n| 15 | `#12` | `\"the sun\"` | Ví dụ cột 3 | `the sun` | `text` |\n| 16 | `#13` | `\"A, AN là bất kỳ\"` | Mẹo chốt vế trái phía dưới khung | `A / AN = bất kỳ` | `text` |\n| 17 | `#13` | `\"bất kỳ\"` | Gạch chân cam bên dưới `bất kỳ` | — | `underline` |\n| 18 | `#13` | `\"THE là đã xác định\"` | Mẹo chốt vế phải phía dưới khung | `THE = đã xác định` | `text` |\n| 19 | `#13` | `\"đã xác định\"` | Gạch chân cam bên dưới `đã xác định` | — | `underline` |\n\nBRIEF SCENE MATRIX ROW:\n| **`SCENE 03`** | `00:40 – 01:00` | ~20s | `images/scene_03.png` | **Scene Tổng Kết (Summary)** & Chốt mẹo nhớ nhanh | Tiêu đề `SUMMARY` (`Tổng kết: A, AN, THE`). 1 khung bo góc lớn (đệm lề trong ≥45px) chứa 3 cột gọn gàng:<br>• **Cột 1:** `A` / `+ âm phụ âm` / icon sách / `a book`<br>• **Cột 2:** `AN` / `+ âm nguyên âm` / icon táo / `an apple`<br>• **Cột 3:** `THE` / `đã xác định` / icon mặt trời / `the sun`<br>• **Chân bảng (trên Y=860):** Mẹo chốt `A / AN = bất kỳ` và `THE = đã xác định` (gạch chân cam) | Điểm lại nhanh 1–2–3 cho `A`, `AN`, `THE`; chốt công thức ghi nhớ trong 1 câu ngắn gọn và kết bài tích cực. |",
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 100,
+      "endMs": 2750,
+      "durationMs": 2650,
+      "text": "Cùng tổng kết nhanh cả ba mạo từ ngay sau đây!"
+    },
+    {
+      "index": 2,
+      "startMs": 3050,
+      "endMs": 6760,
+      "durationMs": 3710,
+      "text": "Một là A, đi với âm phụ âm, như a book."
+    },
+    {
+      "index": 3,
+      "startMs": 7180,
+      "endMs": 11250,
+      "durationMs": 4070,
+      "text": "Hai là AN, đi với âm nguyên âm, như an apple."
+    },
+    {
+      "index": 4,
+      "startMs": 11750,
+      "endMs": 16200,
+      "durationMs": 4450,
+      "text": "Ba là THE, cho vật đã rõ hoặc duy nhất, như the sun."
+    },
+    {
+      "index": 5,
+      "startMs": 16600,
+      "endMs": 21080,
+      "durationMs": 4480,
+      "text": "Nhớ mẹo: A, AN là bất kỳ; THE là đã xác định!"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "C01",
+      "preliminaryType": "title",
+      "colorClass": "black",
+      "region": {
+        "x": 703,
+        "y": 36,
+        "width": 447,
+        "height": 84
+      },
+      "skeletonLengthPx": 1366.4
+    },
+    {
+      "candidateId": "C02",
+      "preliminaryType": "title",
+      "colorClass": "teal",
+      "region": {
+        "x": 604,
+        "y": 129,
+        "width": 642,
+        "height": 98
+      },
+      "skeletonLengthPx": 1717.6
+    },
+    {
+      "candidateId": "C03",
+      "preliminaryType": "container",
+      "colorClass": "black",
+      "region": {
+        "x": 249,
+        "y": 235,
+        "width": 1352,
+        "height": 495
+      },
+      "skeletonLengthPx": 4589.7
+    },
+    {
+      "candidateId": "C04",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 443,
+        "y": 280,
+        "width": 68,
+        "height": 83
+      },
+      "skeletonLengthPx": 196.8
+    },
+    {
+      "candidateId": "C05",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 859,
+        "y": 280,
+        "width": 128,
+        "height": 82
+      },
+      "skeletonLengthPx": 416.9
+    },
+    {
+      "candidateId": "C06",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 1302,
+        "y": 281,
+        "width": 176,
+        "height": 82
+      },
+      "skeletonLengthPx": 535.5
+    },
+    {
+      "candidateId": "C07",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 315,
+        "y": 370,
+        "width": 324,
+        "height": 76
+      },
+      "skeletonLengthPx": 778.7
+    },
+    {
+      "candidateId": "C08",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 718,
+        "y": 370,
+        "width": 413,
+        "height": 77
+      },
+      "skeletonLengthPx": 1067.8
+    },
+    {
+      "candidateId": "C09",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 1245,
+        "y": 370,
+        "width": 294,
+        "height": 71
+      },
+      "skeletonLengthPx": 804.4
+    },
+    {
+      "candidateId": "C10",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 1309,
+        "y": 447,
+        "width": 168,
+        "height": 166
+      },
+      "skeletonLengthPx": 459.7
+    },
+    {
+      "candidateId": "C11",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 383,
+        "y": 455,
+        "width": 190,
+        "height": 151
+      },
+      "skeletonLengthPx": 591.3
+    },
+    {
+      "candidateId": "C12",
+      "preliminaryType": "illustration",
+      "colorClass": "multicolor",
+      "region": {
+        "x": 859,
+        "y": 458,
+        "width": 132,
+        "height": 147
+      },
+      "skeletonLengthPx": 244.3
+    },
+    {
+      "candidateId": "C13",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 437,
+        "y": 612,
+        "width": 137,
+        "height": 63
+      },
+      "skeletonLengthPx": 374.5
+    },
+    {
+      "candidateId": "C14",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 890,
+        "y": 613,
+        "width": 157,
+        "height": 81
+      },
+      "skeletonLengthPx": 413.0
+    },
+    {
+      "candidateId": "C15",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 1283,
+        "y": 613,
+        "width": 101,
+        "height": 63
+      },
+      "skeletonLengthPx": 277.8
+    },
+    {
+      "candidateId": "C16",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 383,
+        "y": 634,
+        "width": 41,
+        "height": 41
+      },
+      "skeletonLengthPx": 97.7
+    },
+    {
+      "candidateId": "C17",
+      "preliminaryType": "text",
+      "colorClass": "blue",
+      "region": {
+        "x": 804,
+        "y": 634,
+        "width": 73,
+        "height": 41
+      },
+      "skeletonLengthPx": 181.1
+    },
+    {
+      "candidateId": "C18",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 1396,
+        "y": 633,
+        "width": 101,
+        "height": 43
+      },
+      "skeletonLengthPx": 245.9
+    },
+    {
+      "candidateId": "C19",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 325,
+        "y": 756,
+        "width": 473,
+        "height": 94
+      },
+      "skeletonLengthPx": 1133.0
+    },
+    {
+      "candidateId": "C20",
+      "preliminaryType": "text",
+      "colorClass": "black",
+      "region": {
+        "x": 1014,
+        "y": 764,
+        "width": 548,
+        "height": 81
+      },
+      "skeletonLengthPx": 1379.2
+    },
+    {
+      "candidateId": "C21",
+      "preliminaryType": "underline",
+      "colorClass": "orange",
+      "region": {
+        "x": 599,
+        "y": 833,
+        "width": 163,
+        "height": 29
+      },
+      "skeletonLengthPx": 193.8
+    },
+    {
+      "candidateId": "C22",
+      "preliminaryType": "accent",
+      "colorClass": "orange",
+      "region": {
+        "x": 776,
+        "y": 835,
+        "width": 36,
+        "height": 20
+      },
+      "skeletonLengthPx": 37.6
+    },
+    {
+      "candidateId": "C23",
+      "preliminaryType": "underline",
+      "colorClass": "orange",
+      "region": {
+        "x": 1220,
+        "y": 836,
+        "width": 351,
+        "height": 28
+      },
+      "skeletonLengthPx": 422.2
+    }
+  ]
+}

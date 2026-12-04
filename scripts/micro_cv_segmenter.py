@@ -490,6 +490,36 @@ def propose_atomic_candidates(img_bgr: np.ndarray, safe_zone_y: int = 868) -> Di
                 absorbed.append(oid)
                 assigned.add(oid)
 
+        # Hấp thụ các nét vệ tinh nhỏ vây quanh trực tiếp viền ngoài hình minh họa
+        # (ví dụ: tia nắng quanh mặt trời, nét vẫy đuôi chú chó) với điều kiện sát hình hơn hẳn bất kỳ thân chữ nào
+        # và không phải là ký tự/dấu nằm trong hàng chữ.
+        for oid in all_ids:
+            if oid in assigned:
+                continue
+            oc = ccs[oid]
+            if oc["has_solid_fill"] or oc["area"] > 550 or max(oc["w"], oc["h"]) > 48:
+                continue
+            dx_il = max(0, oc["x"] - ux1, ux0 - oc["x1"])
+            dy_il = max(0, oc["y"] - uy1, uy0 - oc["y1"])
+            d_il = math.hypot(dx_il, dy_il)
+            if d_il > 24.0:
+                continue
+            # Kiểm tra khoảng cách tới thân chữ lớn gần nhất (h >= 32, area >= 260) để không hút nhầm dấu tiếng Việt của dòng chữ sát bên
+            nearest_text_d = float("inf")
+            for tid in all_ids:
+                if tid in assigned or tid == oid:
+                    continue
+                tc = ccs[tid]
+                if tc["h"] >= 32 and tc["area"] >= 260 and tc["w"] <= 140 and not tc["has_solid_fill"]:
+                    dx_t = max(0, oc["x"] - tc["x1"], tc["x"] - oc["x1"])
+                    dy_t = max(0, oc["y"] - tc["y1"], tc["y"] - oc["y1"])
+                    dt = math.hypot(dx_t, dy_t)
+                    if dt < nearest_text_d:
+                        nearest_text_d = dt
+            if d_il < nearest_text_d - 4.0:
+                absorbed.append(oid)
+                assigned.add(oid)
+
         raw_candidates.append({
             "preliminary_type": "illustration",
             "role": "illustration",
@@ -717,11 +747,17 @@ def propose_atomic_candidates(img_bgr: np.ndarray, safe_zone_y: int = 868) -> Di
             best_cost = float("inf")
             for bid, unit in char_units.items():
                 # Độ chồng lấn theo phương ngang X giữa dấu và thân chữ (hoặc dấu câu nằm ngay bên phải thân chữ)
+                # Ràng buộc thêm khoảng cách so với khung thân chữ GỐC (base_x0..base_y1) để triệt tiêu hiệu ứng
+                # dây chuyền leo thang (chaining) khi nhiều nét nhỏ xếp nối tiếp nhau (ví dụ các tia nắng).
                 ux0, uy0, ux1, uy1 = _union_bbox([ccs[k]["bbox"] for k in unit["cc_ids"]])
                 dx = max(0.0, float(dc["x"] - ux1), float(ux0 - dc["x1"]))
                 dy = max(0.0, float(dc["y"] - uy1), float(uy0 - dc["y1"]))
+                base_dx = max(0.0, float(dc["x"] - unit["base_x1"]), float(unit["base_x0"] - dc["x1"]))
+                base_dy = max(0.0, float(dc["y"] - unit["base_y1"]), float(unit["base_y0"] - dc["y1"]))
+                max_dy = max(44.0, local_med_h * 0.85)
+                max_base_dy = max(48.0, float(unit["base_h"]) * 1.05)
                 # Dấu trên đầu chữ / dấu nặng dưới chữ thường có dx <= 14, dy <= 42; dấu chấm cuối câu có dx <= 28, dy <= 12
-                if dx <= 28.0 and dy <= max(44.0, local_med_h * 0.85):
+                if dx <= 28.0 and dy <= max_dy and base_dx <= 34.0 and base_dy <= max_base_dy:
                     cost = dx * 2.4 + dy
                     if cost < best_cost:
                         best_cost = cost

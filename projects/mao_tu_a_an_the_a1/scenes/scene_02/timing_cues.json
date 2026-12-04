@@ -1,0 +1,40 @@
+{
+  "totalDurationMs": 17110,
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 120,
+      "endMs": 1280,
+      "durationMs": 1160,
+      "text": "Còn THE thì sao?"
+    },
+    {
+      "index": 2,
+      "startMs": 1420,
+      "endMs": 3750,
+      "durationMs": 2330,
+      "text": "THE dùng cho vật đã xác định."
+    },
+    {
+      "index": 3,
+      "startMs": 3950,
+      "endMs": 8500,
+      "durationMs": 4550,
+      "text": "Lần đầu nhắc tới, ta nói: I see a dog — một chú chó."
+    },
+    {
+      "index": 4,
+      "startMs": 8750,
+      "endMs": 12620,
+      "durationMs": 3870,
+      "text": "Nhắc lại lần hai, ta dùng THE: The dog is cute."
+    },
+    {
+      "index": 5,
+      "startMs": 12850,
+      "endMs": 17350,
+      "durationMs": 4500,
+      "text": "THE cũng dùng cho vật duy nhất, như the sun — mặt trời."
+    }
+  ]
+}

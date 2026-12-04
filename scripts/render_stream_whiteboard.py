@@ -62,6 +62,31 @@ def _frame_progress_indices(n_steps: int, target_frames: int) -> list[int]:
     return [round(f * (n_steps - 1) / (target_frames - 1)) for f in range(target_frames)]
 
 
+def _get_elem_start_ms(e: dict) -> float:
+    rev = e.get("reveal", {})
+    if "startMs" in rev:
+        return float(rev["startMs"])
+    return float(e.get("startMs", 0))
+
+
+def _get_elem_duration_ms(e: dict) -> float:
+    rev = e.get("reveal", {})
+    if "durationMs" in rev:
+        return float(rev["durationMs"])
+    if "endMs" in rev and "startMs" in rev:
+        return float(rev["endMs"] - rev["startMs"])
+    if "durationMs" in e:
+        return float(e["durationMs"])
+    if "endMs" in e and "startMs" in e:
+        return float(e["endMs"] - e["startMs"])
+    return 1000.0
+
+
+def _is_container_elem(el: dict) -> bool:
+    el_type = (el.get("elementType") or el.get("type") or el.get("role") or "").lower()
+    return el_type == "container"
+
+
 def _has_solid_color_fill(crop_bgr: np.ndarray, min_area: int = 500) -> bool:
     """Kiểm tra xem vùng cắt có chứa khối màu nền (solid fill) đáng kể hay không.
     Nét vẽ đường đơn (đường viền/text) có diện tích/độ dày màu nhỏ nên trả về False.
@@ -110,13 +135,21 @@ class RegionStreamRenderer:
         self.thresh_map = cv2.adaptiveThreshold(
             gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 15, 10
         )
-        # Tự động phát hiện mực chính xác tuyệt đối: kết hợp adaptive threshold và global darkness
-        # để không làm rỗng ruột (hollow) các nét chữ/hình vẽ dày
+        # Tự động phát hiện mực chính xác tuyệt đối: kết hợp adaptive threshold, global darkness
+        # và độ bão hòa màu (bắt trọn cả mảng màu cam/xanh/teal sáng mà không cần MORPH_CLOSE lớn gây dính nét).
+        hsv = cv2.cvtColor(self.color_img, cv2.COLOR_BGR2HSV)
         ink_adaptive = self.thresh_map < cfg.ink_threshold
         ink_darkness = gray < 225
-        ink_combined = ink_adaptive | ink_darkness
-        k_close = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
-        self.ink_pixels = cv2.morphologyEx(ink_combined.astype(np.uint8), cv2.MORPH_CLOSE, k_close).astype(bool)
+        ink_chromatic = (hsv[:, :, 1] > 45) & (hsv[:, :, 2] < 248)
+        ink_combined = ink_adaptive | ink_darkness | ink_chromatic
+        # Chỉ khép vi lỗ nhỏ ở độ phân giải cao (>=1400px); ở bản nháp (960p) KHÔNG dùng MORPH_CLOSE 5x5
+        # để tránh bắc cầu nối nhầm hai ký tự hoặc nối chữ với gạch chân ngay bên dưới.
+        if max(self.out_w, self.out_h) >= 1400:
+            k_close = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+            self.ink_pixels = cv2.morphologyEx(ink_combined.astype(np.uint8), cv2.MORPH_CLOSE, k_close).astype(bool)
+        else:
+            self.ink_pixels = ink_combined
+        self.ink_raw_pixels = ink_combined
         self.thresh_map[self.ink_pixels] = 0
 
         self.grid_blocks = sr._to_grid_blocks(self.thresh_map, cfg.grid_edge)
@@ -141,8 +174,12 @@ class RegionStreamRenderer:
                 ax, ay = 0.5, 0.70
             self.tip = sr.TipOverlay(hand_data[0], hand_data[1], tip_anchor_x=ax, tip_anchor_y=ay)
 
-        # Trích xuất và gán Connected Components cho từng element để triệt tiêu lỗi mất nét vùng biên
-        self.elements = annotation.get("elements", [])
+        # Sắp xếp elements nhất quán theo startMs (khớp tuyệt đối với thứ tự vẽ trong render_to)
+        # trước khi trích xuất & gán Connected Components để chỉ số idx luôn đồng bộ 100%.
+        self.elements = sorted(
+            annotation.get("elements", []),
+            key=lambda e: (_get_elem_start_ms(e), int(e.get("sequence", 0))),
+        )
         self._init_element_ink_masks()
 
     # 采样原图四角，把接近背景色的像素替换为画布底色
@@ -168,16 +205,29 @@ class RegionStreamRenderer:
         return snap
 
     def _init_element_ink_masks(self) -> None:
-        """Phân tích các thành phần liên thông (CC) của mực và gán về đúng element.
-        Giải quyết triệt để lỗi under-bounding (box thiếu vài chục px làm mất dấu/mất đuôi chữ)
-        và lỗi khoét lẹm giữa các vùng lân cận.
+        """Phân tích các thành phần liên thông (CC) của mực và gán độc quyền về đúng element.
+        Bảo đảm 3 bất biến cốt lõi ở mọi độ phân giải (960p draft & 1920p Full HD):
+          1. Container Frame Isolation: Khung `container` chỉ được nhận nét viền ngoài của chính nó,
+             tuyệt đối không chiếm đoạt chữ/hình nằm bên trong và `safe_mask` là khung rỗng.
+          2. Zero Cross-Element Bridging: Nếu thu nhỏ ảnh làm 2 phần tử sát nhau dính nét (vd: đuôi chữ
+             chạm gạch chân), tự động tách CC ở mức pixel theo đúng `element_rect_masks`.
+          3. No Under-Bounding Loss: Dấu tiếng Việt/chấm câu nằm sát mép hộp được neo về đúng phần tử gần nhất.
         """
         n_elems = len(self.elements)
         self.element_rects = []
         self.element_rect_masks = []
+        self.element_is_container = []
+        self.container_border_masks: list[np.ndarray | None] = []
+
+        border_band = max(10, int(round(26 * min(self.sx, self.sy))))
+        frame_tol = max(8, int(round(22 * min(self.sx, self.sy))))
+
         for el in self.elements:
             x0, y0, x1, y1 = _scaled_rect(el["region"], self.sx, self.sy, self.out_w, self.out_h)
             self.element_rects.append((x0, y0, x1, y1))
+            is_cont = _is_container_elem(el)
+            self.element_is_container.append(is_cont)
+
             m = np.zeros((self.out_h, self.out_w), dtype=bool)
             subs = el.get("subRegions")
             if isinstance(subs, list) and subs and not el.get("manualLocked"):
@@ -188,57 +238,159 @@ class RegionStreamRenderer:
                 m[y0:y1, x0:x1] = True
             self.element_rect_masks.append(m)
 
+            if is_cont:
+                # Vành viền rỗng quanh chu vi khung container (dùng để nhận diện các nét viền đứt đoạn)
+                ring = np.zeros((self.out_h, self.out_w), dtype=bool)
+                ring[y0:y1, x0:x1] = True
+                ix0, iy0 = x0 + border_band, y0 + border_band
+                ix1, iy1 = x1 - border_band, y1 - border_band
+                if ix1 > ix0 and iy1 > iy0:
+                    ring[iy0:iy1, ix0:ix1] = False
+                self.container_border_masks.append(ring)
+            else:
+                self.container_border_masks.append(None)
+
         self.element_areas = [max(1, int(np.count_nonzero(m))) for m in self.element_rect_masks]
         self.element_ink_mask = [np.zeros((self.out_h, self.out_w), dtype=bool) for _ in range(n_elems)]
-        self.element_safe_mask = [m.copy() for m in self.element_rect_masks]
 
-        # Trích xuất tất cả Connected Components từ toàn bộ ảnh mực
-        ink_u8 = self.ink_pixels.astype(np.uint8)
-        num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(ink_u8)
+        # Trích xuất Connected Components trên ảnh mực gốc CHƯA bị giãn/khép gây bắc cầu
+        cc_source = self.ink_raw_pixels.astype(np.uint8)
+        num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(cc_source)
 
         for cc_id in range(1, num_labels):
-            cc_area = stats[cc_id, cv2.CC_STAT_AREA]
+            cc_area = int(stats[cc_id, cv2.CC_STAT_AREA])
             if cc_area < 2:
                 continue
+            cx0 = int(stats[cc_id, cv2.CC_STAT_LEFT])
+            cy0 = int(stats[cc_id, cv2.CC_STAT_TOP])
+            cw = int(stats[cc_id, cv2.CC_STAT_WIDTH])
+            ch = int(stats[cc_id, cv2.CC_STAT_HEIGHT])
+            cx1, cy1 = cx0 + cw, cy0 + ch
             cc_mask = (labels == cc_id)
 
-            # Tìm element có diện tích giao nhau lớn nhất với CC này.
-            # Nếu overlap bằng hoặc gần bằng nhau (ví dụ chữ nằm trong khung ruy băng hoặc card),
-            # ưu tiên element có bounding box nhỏ hơn (vùng khu trú đặc hiệu hơn).
-            best_elem = -1
-            best_score = (-1, 0)
+            # 1) Tìm các phần tử NON-CONTAINER giao với CC này
+            non_cont_hits: list[tuple[int, int]] = []
             for e_idx in range(n_elems):
-                overlap = np.count_nonzero(cc_mask & self.element_rect_masks[e_idx])
-                if overlap > 0:
-                    score = (overlap, -self.element_areas[e_idx])
-                    if score > best_score:
-                        best_score = score
-                        best_elem = e_idx
-
-            # Nếu CC nằm ngoài mép các bounding box (ví dụ dấu tiếng Việt, dấu chấm, chóp mũi tên)
-            # gán cho element có khoảng cách gần nhất
-            if best_elem == -1 or best_score[0] <= 0:
-                cx, cy = centroids[cc_id]
-                best_dist = float('inf')
-                for e_idx in range(n_elems):
-                    x0, y0, x1, y1 = self.element_rects[e_idx]
-                    dx = max(x0 - cx, 0, cx - x1)
-                    dy = max(y0 - cy, 0, cy - y1)
-                    dist = dx * dx + dy * dy
-                    if dist < best_dist:
-                        best_dist = dist
-                        best_elem = e_idx
-                if best_dist > 80 * 80:
+                if self.element_is_container[e_idx]:
                     continue
+                ov = int(np.count_nonzero(cc_mask & self.element_rect_masks[e_idx]))
+                if ov > 0:
+                    non_cont_hits.append((e_idx, ov))
 
-            self.element_ink_mask[best_elem] |= cc_mask
+            # 2) Kiểm tra xem CC có phải chính là đường viền khung của 1 container hay không
+            cont_frame_hits: list[tuple[int, int]] = []
+            for e_idx in range(n_elems):
+                if not self.element_is_container[e_idx]:
+                    continue
+                rx0, ry0, rx1, ry1 = self.element_rects[e_idx]
+                is_frame_loop = (
+                    abs(cx0 - rx0) <= frame_tol and abs(cy0 - ry0) <= frame_tol
+                    and abs(cx1 - rx1) <= frame_tol and abs(cy1 - ry1) <= frame_tol
+                )
+                ring = self.container_border_masks[e_idx]
+                ring_ov = int(np.count_nonzero(cc_mask & ring)) if ring is not None else 0
+                is_perimeter_piece = (ring_ov >= 0.85 * cc_area) and (len(non_cont_hits) == 0)
+                if is_frame_loop or is_perimeter_piece:
+                    ov = int(np.count_nonzero(cc_mask & self.element_rect_masks[e_idx]))
+                    if ov > 0:
+                        cont_frame_hits.append((e_idx, ov))
 
-        # Mở rộng safe mask của mỗi element để bao trọn mọi nét mực và dấu tiếng Việt của nó
-        k_dilate = np.ones((7, 7), np.uint8)
+            # Nếu CC chính là khung viền khép kín của container -> gán thẳng cho container
+            if cont_frame_hits and (not non_cont_hits or any(
+                abs(cx0 - self.element_rects[e][0]) <= frame_tol
+                and abs(cy0 - self.element_rects[e][1]) <= frame_tol
+                and abs(cx1 - self.element_rects[e][2]) <= frame_tol
+                and abs(cy1 - self.element_rects[e][3]) <= frame_tol
+                for e, _ in cont_frame_hits
+            )):
+                best_c = max(cont_frame_hits, key=lambda t: (t[1], -self.element_areas[t[0]]))[0]
+                self.element_ink_mask[best_c] |= cc_mask
+                continue
+
+            # 3) Gán cho phần tử non-container: nếu CC bị bắc cầu qua >= 2 phần tử thực sự -> tách ở mức pixel
+            if len(non_cont_hits) == 1:
+                self.element_ink_mask[non_cont_hits[0][0]] |= cc_mask
+                continue
+            elif len(non_cont_hits) >= 2:
+                significant = [
+                    (e_idx, ov) for e_idx, ov in non_cont_hits
+                    if ov >= 6 and (ov / self.element_areas[e_idx] >= 0.04 or ov >= 0.12 * cc_area)
+                ]
+                if len(significant) >= 2:
+                    # Tách CC bị dính/bắc cầu ở mức pixel theo đúng hộp ưu tiên (hộp đặc hiệu nhỏ hơn thắng khi chồng nhẹ)
+                    ordered = sorted(significant, key=lambda t: self.element_areas[t[0]])
+                    remaining = cc_mask.copy()
+                    for e_idx, _ in ordered:
+                        take = remaining & self.element_rect_masks[e_idx]
+                        if take.any():
+                            self.element_ink_mask[e_idx] |= take
+                            remaining &= ~take
+                    # Các pixel cầu nối còn dư ngoài các hộp -> gán cho phần tử gần nhất trong nhóm significant
+                    if remaining.any():
+                        rem_ys, rem_xs = np.where(remaining)
+                        best_dists = np.full(rem_xs.shape, np.inf, dtype=np.float32)
+                        best_owners = np.full(rem_xs.shape, ordered[0][0], dtype=np.int32)
+                        for e_idx, _ in ordered:
+                            rx0, ry0, rx1, ry1 = self.element_rects[e_idx]
+                            dx = np.maximum(np.maximum(rx0 - rem_xs, 0), rem_xs - rx1).astype(np.float32)
+                            dy = np.maximum(np.maximum(ry0 - rem_ys, 0), rem_ys - ry1).astype(np.float32)
+                            d2 = dx * dx + dy * dy
+                            better = d2 < best_dists
+                            best_dists[better] = d2[better]
+                            best_owners[better] = e_idx
+                        for e_idx, _ in ordered:
+                            sel = best_owners == e_idx
+                            if sel.any():
+                                self.element_ink_mask[e_idx][rem_ys[sel], rem_xs[sel]] = True
+                else:
+                    best_e = max(non_cont_hits, key=lambda t: (t[1], -self.element_areas[t[0]]))[0]
+                    self.element_ink_mask[best_e] |= cc_mask
+                continue
+
+            # 4) Fallback: CC nằm ngoài mép các bounding box (dấu tiếng Việt, dấu chấm, chóp mũi tên)
+            # -> gán cho phần tử NON-CONTAINER gần nhất (tuyệt đối không gán nhầm vào khung container)
+            cx, cy = centroids[cc_id]
+            best_elem = -1
+            best_dist = float('inf')
+            for e_idx in range(n_elems):
+                if self.element_is_container[e_idx]:
+                    continue
+                x0, y0, x1, y1 = self.element_rects[e_idx]
+                dx = max(x0 - cx, 0, cx - x1)
+                dy = max(y0 - cy, 0, cy - y1)
+                dist = dx * dx + dy * dy
+                if dist < best_dist:
+                    best_dist = dist
+                    best_elem = e_idx
+            max_fallback = max(40, int(round(80 * min(self.sx, self.sy))))
+            if best_elem != -1 and best_dist <= max_fallback * max_fallback:
+                self.element_ink_mask[best_elem] |= cc_mask
+
+        # Xây dựng safe_mask riêng biệt cho từng element:
+        # - Với `container`: CHỈ lấy viền khung thực tế (KHÔNG lấy hình chữ nhật đặc che ruột!)
+        # - Với phần tử thường: lấy vùng rect/subRegions hợp với mực giãn nhẹ, rồi loại trừ mực mọi phần tử khác.
+        k_size = 7 if max(self.out_w, self.out_h) >= 1400 else 5
+        k_dilate = np.ones((k_size, k_size), np.uint8)
+        all_ink_union = np.zeros((self.out_h, self.out_w), dtype=bool)
         for e_idx in range(n_elems):
-            if self.element_ink_mask[e_idx].any():
-                ink_dilated = cv2.dilate(self.element_ink_mask[e_idx].astype(np.uint8), k_dilate).astype(bool)
-                self.element_safe_mask[e_idx] |= ink_dilated
+            all_ink_union |= self.element_ink_mask[e_idx]
+
+        self.element_safe_mask = []
+        for e_idx in range(n_elems):
+            other_ink = all_ink_union & ~self.element_ink_mask[e_idx]
+            if self.element_is_container[e_idx]:
+                if self.element_ink_mask[e_idx].any():
+                    safe = cv2.dilate(self.element_ink_mask[e_idx].astype(np.uint8), k_dilate).astype(bool)
+                else:
+                    safe = self.container_border_masks[e_idx].copy()
+                safe &= ~other_ink
+            else:
+                safe = self.element_rect_masks[e_idx].copy()
+                if self.element_ink_mask[e_idx].any():
+                    ink_dilated = cv2.dilate(self.element_ink_mask[e_idx].astype(np.uint8), k_dilate).astype(bool)
+                    safe |= ink_dilated
+                safe &= ~other_ink
+            self.element_safe_mask.append(safe)
 
     # ── Đơn vị mask thông minh: Safe mask - Mực của các element sau - protectedRegions ──
     def _allowed_mask(self, idx: int, element: dict, later_elements: list[dict]) -> np.ndarray:
@@ -484,25 +636,7 @@ class RegionStreamRenderer:
     # ── 主渲染 ──
     def render_to(self, raw_path: Path, total_ms: int) -> Path:
         cfg = self.cfg
-        def _get_elem_start(e: dict) -> float:
-            rev = e.get("reveal", {})
-            if "startMs" in rev:
-                return float(rev["startMs"])
-            return float(e.get("startMs", 0))
-
-        def _get_elem_duration(e: dict) -> float:
-            rev = e.get("reveal", {})
-            if "durationMs" in rev:
-                return float(rev["durationMs"])
-            if "endMs" in rev and "startMs" in rev:
-                return float(rev["endMs"] - rev["startMs"])
-            if "durationMs" in e:
-                return float(e["durationMs"])
-            if "endMs" in e and "startMs" in e:
-                return float(e["endMs"] - e["startMs"])
-            return 1000.0
-
-        elements = sorted(self.ann["elements"], key=_get_elem_start)
+        elements = self.elements
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
         writer = cv2.VideoWriter(str(raw_path), fourcc, cfg.fps, (self.out_w, self.out_h))
         if not writer.isOpened():
@@ -524,8 +658,8 @@ class RegionStreamRenderer:
 
         try:
             for idx, element in enumerate(elements):
-                start_ms = _get_elem_start(element)
-                dur_ms = _get_elem_duration(element)
+                start_ms = _get_elem_start_ms(element)
+                dur_ms = _get_elem_duration_ms(element)
                 fill_static(start_ms)
 
                 allowed = self._allowed_mask(idx, element, elements[idx + 1:])
@@ -598,8 +732,10 @@ class RegionStreamRenderer:
                         centers = []
 
                 # Đảm bảo 100% pixel mực thuộc về element này hiển thị sắc nét hoàn chỉnh ngay khi nét bút vẽ xong
+                # (luôn giao với `allowed` để bất biến không bao giờ làm lộ nét của các phần tử sau!)
                 if self.element_ink_mask[idx].any():
-                    self.drawn[self.element_ink_mask[idx]] = self.color_img[self.element_ink_mask[idx]].astype(np.float32)
+                    final_ink = self.element_ink_mask[idx] & allowed
+                    self.drawn[final_ink] = self.color_img[final_ink].astype(np.float32)
                 else:
                     self.drawn[allowed & self.ink_pixels] = self.color_img[allowed & self.ink_pixels].astype(np.float32)
 

@@ -1,0 +1,33 @@
+{
+  "totalDurationMs": 19940,
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 100,
+      "endMs": 4140,
+      "durationMs": 4040,
+      "text": "Phân biệt A, AN và THE thật dễ chỉ trong một phút!"
+    },
+    {
+      "index": 2,
+      "startMs": 5380,
+      "endMs": 9520,
+      "durationMs": 4140,
+      "text": "A và AN đều nghĩa là một, dùng cho vật chưa xác định."
+    },
+    {
+      "index": 3,
+      "startMs": 10040,
+      "endMs": 14500,
+      "durationMs": 4460,
+      "text": "Dùng A trước âm phụ âm, ví dụ: a book — một quyển sách."
+    },
+    {
+      "index": 4,
+      "startMs": 15100,
+      "endMs": 19780,
+      "durationMs": 4680,
+      "text": "Dùng AN trước âm nguyên âm, ví dụ: an apple — một quả táo."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "totalDurationMs": 21170,
+  "cues": [
+    {
+      "index": 1,
+      "startMs": 100,
+      "endMs": 2750,
+      "durationMs": 2650,
+      "text": "Cùng tổng kết nhanh cả ba mạo từ ngay sau đây!"
+    },
+    {
+      "index": 2,
+      "startMs": 3050,
+      "endMs": 6760,
+      "durationMs": 3710,
+      "text": "Một là A, đi với âm phụ âm, như a book."
+    },
+    {
+      "index": 3,
+      "startMs": 7180,
+      "endMs": 11250,
+      "durationMs": 4070,
+      "text": "Hai là AN, đi với âm nguyên âm, như an apple."
+    },
+    {
+      "index": 4,
+      "startMs": 11750,
+      "endMs": 16200,
+      "durationMs": 4450,
+      "text": "Ba là THE, cho vật đã rõ hoặc duy nhất, như the sun."
+    },
+    {
+      "index": 5,
+      "startMs": 16600,
+      "endMs": 21080,
+      "durationMs": 4480,
+      "text": "Nhớ mẹo: A, AN là bất kỳ; THE là đã xác định!"
+    }
+  ]
+}
